@@ -227,3 +227,5 @@ table.book-table { width: 100%; max-width: 620px; border-collapse: collapse; fon
 .trylive[hidden] { display: none; }
 /* the live figures need a mouse: no "Try a simple version" on phones or touch screens */
 @media (max-width: 700px), (hover: none), (pointer: coarse) { .trylive { display: none; } }
+/* behind the page: a physics textbook endpaper, graph paper with faint sketches and formulas */
+body.book { background: #e9e5da; }
