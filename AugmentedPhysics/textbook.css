@@ -274,3 +274,6 @@ body.book { background: #e9e5da; }
 @media (max-width: 700px) {
   .mobile-note { display: block; margin: 0; padding: 7px 14px; text-align: center; font-size: 12px; line-height: 1.35; color: #77735f; background: rgba(60, 50, 20, .05); border-bottom: 1px solid rgba(60, 50, 20, .08); }
 }
+
+/* phones: no "Chapter 1" label in the running head */
+@media (max-width: 700px) { .runhead .ch { display: none; } }
