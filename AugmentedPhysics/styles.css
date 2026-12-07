@@ -378,3 +378,13 @@ main { counter-reset: fig; }
 .sim[data-sim^="fig_"] .sim-stage { background: #fff; }
 .sim[data-sim="fig_cart"] .sim-stage { background: #ebf4ee; }
 @media (max-width: 600px) { .vstart { padding: 7px 14px 7px 11px; font-size: 14px; gap: 6px; } .vstart svg { width: 14px; height: 14px; } }
+/* phones: the pause button and the quality chip sit in a strip under the clip, so nothing covers the picture */
+@media (max-width: 600px) {
+  .vwrap:has(> .vbtn) { padding-bottom: 36px; }
+  .vwrap.waiting { padding-bottom: 0; }
+  .vwrap > .vbtn { left: 0; bottom: 3px; width: 30px; height: 30px; opacity: 1; background: transparent; color: var(--teal); box-shadow: none; }
+  .vwrap > .vbtn svg { width: 17px; height: 17px; }
+  .vwrap > .vq { left: 34px; right: auto; bottom: 3px; height: 30px; padding: 2px; opacity: 1; background: transparent; }
+  .vwrap > .vq button { height: 26px; line-height: 26px; padding: 0 9px; font-size: 11px; color: #6f6b5f; border: 1px solid transparent; }
+  .vwrap > .vq button[aria-checked="true"] { color: var(--teal); background: rgba(15, 118, 110, .1); border-color: rgba(15, 118, 110, .28); }
+}
