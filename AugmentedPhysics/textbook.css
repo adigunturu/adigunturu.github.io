@@ -268,3 +268,9 @@ body.book { background: #e9e5da; }
 }
 .sims4 { margin-top: 14px; } .sims4 .clip { margin: 0; } .sims4 figcaption { font-size: 14px !important; line-height: 1.35; } .sims4 figcaption b { color: var(--teal); }
 @media (max-width: 700px) { .sims4 { grid-template-columns: 1fr 1fr; } }
+
+/* phones only: a one-line note at the very top */
+.mobile-note { display: none; }
+@media (max-width: 700px) {
+  .mobile-note { display: block; margin: 0; padding: 7px 14px; text-align: center; font-size: 12px; line-height: 1.35; color: #77735f; background: rgba(60, 50, 20, .05); border-bottom: 1px solid rgba(60, 50, 20, .08); }
+}

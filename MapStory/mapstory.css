@@ -199,3 +199,9 @@ main { position: relative; }
 /* bigger UIST and Adobe logos, as on the Augmented Physics page */
 .book .venue-logo.venue-uist25 { height: 44px; } .book .venue-logo.venue-adobe-full { height: 30px; }
 @media (max-width: 600px) { .book .venue-logo.venue-uist25 { height: 34px; } .book .venue-logo.venue-adobe-full { height: 25px; } }
+
+/* phones only: a one-line note at the very top */
+.mobile-note { display: none; }
+@media (max-width: 700px) {
+  .mobile-note { display: block; margin: 0; padding: 7px 14px; text-align: center; font-size: 12px; line-height: 1.35; color: #77735f; background: rgba(60, 50, 20, .05); border-bottom: 1px solid rgba(60, 50, 20, .08); }
+}
