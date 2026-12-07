@@ -156,3 +156,17 @@ document.querySelectorAll('[data-tabs]').forEach(box => {
   })
 })
 mark()
+
+// Contents card: mark the section being read
+const toc = document.querySelector('nav.toc')
+if (toc) {
+  const links = [...toc.querySelectorAll('a[href^="#"]')]
+  const secs = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean)
+  const spy = () => {
+    const y = innerHeight * .3
+    let cur = secs[0]
+    for (const s of secs) if (s.getBoundingClientRect().top <= y) cur = s
+    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur.id))
+  }
+  addEventListener('scroll', spy, { passive: true }); addEventListener('resize', spy); spy()
+}

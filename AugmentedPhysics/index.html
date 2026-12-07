@@ -15,13 +15,31 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=b82b43cf">
-  <link rel="stylesheet" href="textbook.css?v=cf9def49">
+  <link rel="stylesheet" href="textbook.css?v=4ab12217">
   <link rel="modulepreload" href="sims/core.js">
 </head>
 <body class="book">
   <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="toc" aria-label="Table of contents">
+    <p class="toc-head">Table of contents</p>
+    <ol>
+      <li><a href="#s1"><span class="n">1</span>Physics textbook diagrams are static</a></li>
+      <li><a href="#s2"><span class="n">2</span>From a figure to a simulation</a></li>
+      <li class="sub"><a href="#s2-1"><span class="n">2.1</span>Custom simulators</a></li>
+      <li><a href="#s3"><span class="n">3</span>Augmentation strategies</a></li>
+      <li class="sub"><a href="#s3-1"><span class="n">3.1</span>Augmented experiments</a></li>
+      <li class="sub"><a href="#s4"><span class="n">3.2</span>Animated diagrams</a></li>
+      <li class="sub"><a href="#s5"><span class="n">3.3</span>Bi-directional binding</a></li>
+      <li class="sub"><a href="#s6"><span class="n">3.4</span>Parameter visualization</a></li>
+      <li><a href="#s7"><span class="n">4</span>Evaluation</a></li>
+      <li><a href="#press"><span class="n">5</span>In the news</a></li>
+      <li><a href="#beyond"><span class="n">6</span>2026 and beyond</a></li>
+      <li><a href="#video"><span class="n">V</span>Video</a></li>
+      <li><a href="#reference"><span class="n">C</span>Citation</a></li>
+    </ol>
+  </nav>
   <main class="page" id="main">
-    <div class="runhead"><span><b>Augmented Physics</b></span><span class="runhead-right">UIST 2024<span class="pill award sans"><span aria-hidden="true" style="margin-right:5px">🏆</span>Best Paper Award</span></span></div>
+    <div class="runhead"><span><span class="ch">Chapter 1</span><b>Augmented Physics</b></span><span class="runhead-right">UIST 2024<span class="pill award sans"><span aria-hidden="true" style="margin-right:5px">🏆</span>Best Paper Award</span></span></div>
 
     <header>
       <div class="opener">
@@ -153,6 +171,29 @@
       </div>
     </section>
 
+    <section id="s2-1">
+      <h2 class="sub"><span class="no">2.1</span>Custom simulators</h2>
+      <p class="measure">We built four <b class="term">custom simulators</b>, one for each kind of diagram.</p>
+      <div class="clip-row four sims4">
+        <figure class="clip">
+          <video class="media" data-v="assets/v/demo_skier" data-sd="640" width="1280" height="720" muted loop playsinline preload="none" aria-label="A skier cut out of a ski-jump figure slides down the ramp and launches off the lip."></video>
+          <figcaption><b>Rigid-Body</b></figcaption>
+        </figure>
+        <figure class="clip">
+          <video class="media" data-v="assets/v/demo_optics_magnification" data-sd="640" width="1280" height="720" muted loop playsinline preload="none" aria-label="On a tablet, the object arrow in a lens figure is dragged; the rays and the image follow."></video>
+          <figcaption><b>Ray-Optics</b></figcaption>
+        </figure>
+        <figure class="clip">
+          <video class="media" data-v="assets/v/demo_circuit_pencil" data-sd="640" width="1280" height="720" muted loop playsinline preload="none" aria-label="On a tablet, a printed circuit is selected and turns into a simulation with current in the wires."></video>
+          <figcaption><b>Circuit-Solver</b></figcaption>
+        </figure>
+        <figure class="clip">
+          <video class="media" data-v="assets/v/demo_animated_light" data-sd="640" width="1280" height="720" muted loop playsinline preload="none" aria-label="On a tablet, light travels down the printed rays from a point source into a block."></video>
+          <figcaption><b>Motion-Path</b></figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section id="s3">
       <h2><span class="no">3</span>Augmentation strategies</h2>
       <p class="measure">A diagram can be augmented in four ways. The teacher chooses one; each is taken in turn below.</p>
@@ -199,13 +240,6 @@
       <figure class="clip wide">
         <video class="media" data-v="assets/v/demo_animated_orbit" data-sd="640" width="1280" height="720" muted loop playsinline preload="none" aria-label="In the system, on a tablet: a planet moves along its printed orbit."></video>
         <figcaption>A planet on its printed orbit, in the system.</figcaption>
-      </figure>
-      <div class="case">
-        <div><h3>Light rays</h3><p>Select a ray. Light travels along it from the source.</p></div>
-      </div>
-      <figure class="clip wide">
-        <video class="media" data-v="assets/v/demo_animated_light" data-sd="640" width="1280" height="720" muted loop playsinline preload="none" aria-label="In the system, on a tablet: light travels along the printed rays."></video>
-        <figcaption>Light along the printed rays, in the system.</figcaption>
       </figure>
     </section>
 
@@ -328,7 +362,7 @@
 
     <div class="folio"><span>Augmented Physics</span><span>UIST 2024</span></div>
   </main>
-  <script type="module" src="assets/site.js?v=df36e50b"></script>
+  <script type="module" src="assets/site.js?v=8a0cf38a"></script>
   <script src="assets/wallpaper.js?v=c7defdce" defer></script>
 </body>
 </html>
