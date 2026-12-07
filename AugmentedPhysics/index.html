@@ -1,210 +1,333 @@
 <!DOCTYPE html>
-<html lang="en"> 
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Augmented Physics</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: #fff;
-            font-family: 'Montserrat', sans-serif;
-            padding: 40px 20px;
-        }
-        .container {
-            max-width: 900px;
-            width: 100%;
-        }
-        .header {
-            text-align: center;
-            margin-bottom: 0px;
-            padding: 40px;
-        }
-        h1 {
-            font-size: 2.2em;
-            color: #333;
-            margin-bottom: 20px;
-        }
-        .authors {
-            font-size: 1.2em;
-            color: #555;
-            margin-bottom: 10px;
-        }
-        .authors strong {
-            color: #000;
-        }
-        .venue {
-            font-size: 1.1em;
-            color: #333;
-            font-weight: 600;
-            margin-bottom: 5px;
-        }
-        .award {
-            font-size: 1.1em;
-            color: #333;
-            font-style: italic;
-            margin-bottom: 25px;
-        }
-        .buttons {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .btn {
-            padding: 12px 30px;
-            background: #333;
-            color: white;
-            text-decoration: none;
-            font-weight: 600;
-            transition: background 0.3s ease;
-            border-radius: 4px;
-        }
-        .btn:hover {
-            background: #555;
-        }
-        .video-container {
-            width: 100%;
-            overflow: hidden;
-            background: #000;
-            aspect-ratio: 16 / 9;
-        }
-        .video-container iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-        
-        /* Mobile devices - Small phones (320px - 480px) */
-        @media (max-width: 480px) {
-            body {
-                padding: 20px 10px;
-            }
-            .container {
-                max-width: 100%;
-            }
-            .header {
-                padding: 20px 15px;
-            }
-            h1 {
-                font-size: 1.4em;
-                margin-bottom: 15px;
-            }
-            .authors {
-                font-size: 0.9em;
-                margin-bottom: 8px;
-            }
-            .venue {
-                font-size: 0.85em;
-                margin-bottom: 3px;
-            }
-            .award {
-                font-size: 0.85em;
-                margin-bottom: 15px;
-            }
-            .btn {
-                padding: 10px 20px;
-                font-size: 0.9em;
-            }
-        }
-        
-        /* Mobile devices - Larger phones (481px - 767px) */
-        @media (min-width: 481px) and (max-width: 767px) {
-            body {
-                padding: 25px 15px;
-            }
-            .header {
-                padding: 25px 20px;
-            }
-            h1 {
-                font-size: 1.6em;
-            }
-            .authors {
-                font-size: 1em;
-            }
-            .venue {
-                font-size: 0.95em;
-                margin-bottom: 3px;
-            }
-            .award {
-                font-size: 0.95em;
-            }
-            .btn {
-                padding: 11px 25px;
-                font-size: 0.95em;
-            }
-        }
-        
-        /* Tablets - Portrait (768px - 1023px) */
-        @media (min-width: 768px) and (max-width: 1023px) {
-            body {
-                padding: 30px 20px;
-            }
-            .header {
-                padding: 30px 25px;
-            }
-            h1 {
-                font-size: 1.9em;
-            }
-            .authors {
-                font-size: 1.05em;
-            }
-            .venue {
-                font-size: 1em;
-                margin-bottom: 3px;
-            }
-            .award {
-                font-size: 1em;
-            }
-        }
-        
-        /* Tablets - Landscape & Small Desktops (1024px - 1279px) */
-        @media (min-width: 1024px) and (max-width: 1279px) {
-            .container {
-                max-width: 850px;
-            }
-        }
-        
-        /* Large Desktops (1280px+) */
-        @media (min-width: 1280px) {
-            .container {
-                max-width: 900px;
-            }
-            h1 {
-                font-size: 2.4em;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Augmented Physics turns static physics textbook diagrams into interactive, animated simulations you can play with. UIST 2024 Best Paper Award.">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:title" content="Augmented Physics">
+  <meta property="og:image" content="https://adigunturu.github.io/AugmentedPhysics/assets/img/og.jpg">
+  <meta property="og:url" content="https://adigunturu.github.io/AugmentedPhysics/">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://adigunturu.github.io/AugmentedPhysics/">
+  <title>Augmented Physics: Interactive Simulations from Static Textbook Diagrams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="textbook.css">
+  <link rel="modulepreload" href="sims/core.js">
 </head>
-<body>
-    <div class="container">
-        <div class="header">
-            <h1>Augmented Physics: Creating Interactive and Embedded Physics Simulations from Static Textbook Diagrams</h1>
-            <div class="authors">
-                <strong>Aditya Gunturu</strong>, Yi Wen, Nandi Zhang, Jarin Thundathil, Rubaiat Habib Kazi, Ryo Suzuki
-            </div>
-            <div class="venue">UIST 2024</div>
-            <div class="award">Best Paper Award 🏆</div>
-            <div class="buttons">
-                <a href="https://arxiv.org/abs/2405.18614" class="btn" target="_blank">📄 Paper</a>
-                <a href="https://youtu.be/MOdSeUp8YcE" class="btn" target="_blank">📀 Video</a>
-            </div>
+<body class="book">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main class="page" id="main">
+    <div class="runhead"><span><b>Augmented Physics</b></span><span class="runhead-right">UIST 2024<span class="pill award sans"><span aria-hidden="true" style="margin-right:5px">🏆</span>Best Paper Award</span></span></div>
+
+    <header>
+      <div class="opener">
+        <div>
+          <h1>Augmented Physics</h1>
+          <p class="sub">Creating Interactive and Embedded Physics Simulations from Static Textbook Diagrams</p>
         </div>
-        <div class="video-container">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/bLansqpuZJE?si=NxQ9nUHa4prTi5ow" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <p class="byline"><a href="https://adigunturu.github.io/">Aditya Gunturu</a><sup>1</sup>, Yi Wen<sup>1</sup>, Nandi Zhang<sup>1</sup>, Jarin Thundathil<sup>1</sup>, Rubaiat Habib Kazi<sup>2</sup>, Ryo Suzuki<sup>1</sup> &nbsp;·&nbsp; <sup>1</sup>University of Calgary &nbsp;<sup>2</sup>Adobe Research</p>
+      <p class="venue"><img class="venue-logo venue-uist" src="assets/logos/uist24.webp" alt="UIST 2024, Pittsburgh" width="406" height="320"><img class="venue-logo venue-adobe-full" src="assets/logos/adobe_full.svg" alt="Adobe" width="92" height="24"><img class="venue-logo venue-ucalgary" src="assets/logos/ucalgary_full.webp" alt="University of Calgary" width="416" height="310"></p>
+      <div class="links">
+        <a class="button" href="https://doi.org/10.1145/3654777.3676392"><span aria-hidden="true">↗</span> Paper</a>
+        <a class="button" href="https://arxiv.org/abs/2405.18614"><span aria-hidden="true">↗</span> arXiv</a>
+        <a class="button primary" href="#video"><span aria-hidden="true">▷</span> Watch video</a>
+      </div>
+      <figure class="clip wide" style="margin-top:24px">
+        <video class="media" data-v="assets/v/ap_teaser_plain" data-sd="800" width="1600" height="940" muted loop playsinline preload="none" aria-label="Four textbook figures running as simulations on a tablet: a lens diagram, a skier on a ramp, a circuit and a pendulum."></video>
+        <figcaption>Augmented Physics: turning static physics textbook diagrams into interactive and animated physics simulations you can play with!</figcaption>
+      </figure>
+    </header>
+
+    <section id="s1">
+      <h2><span class="no">1</span>Physics textbook diagrams are static</h2>
+      <div class="withmargin lead">
+        <aside class="margin"><p class="note"><b>FUN FACT ▸</b>To get an intuition for physics concepts like kinematics / motion, optics, or circuits, students turn to videos and animations, because they cannot grasp it from textbook diagrams.</p></aside>
+        <p class="ask">What if these diagrams could come alive?</p>
+      </div>
+      <figure class="clip wide">
+        <video class="media" data-v="assets/v/ap_workflow" data-sd="800" data-poster="assets/v/ap_workflow.first.webp" data-start="See how" width="1600" height="736" muted loop playsinline preload="none" aria-label="From a static figure to a simulation. A car in a figure is segmented, given the role of a dynamic object, and rolls down the track."></video>
+        <figcaption><span class="fno">Figure 1</span>A car in a textbook figure becomes a simulation.</figcaption>
+      </figure>
+      <details class="trylive">
+        <summary>Try a simple version</summary>
+        <figure class="sim wide" data-sim="fig_cart">
+            <div class="sim-text" hidden></div>
+            <div class="sim-stage" style="aspect-ratio:1190/520"></div>
+            <div class="sim-bar"><p class="sim-hint" aria-live="polite"></p><div class="sim-controls"></div></div>
+            <figcaption><span class="fno">Figure 2</span>The car of Figure 1, live. Click the car, then lift the track, drag the printed <b>20 cm</b> or <b>180 cm</b>, or change the friction. <span class="live">Live</span></figcaption>
+          </figure>
+      </details>
+    </section>
+
+    <section id="s2">
+      <h2><span class="no">2</span>From a figure to a simulation</h2>
+      <div class="withmargin">
+        <p>The pipeline is semi automatic. The system analyzes the page and builds the simulation; the teacher chooses the augmentation strategy, and can modify which parts of the diagram to simulate and how.</p>
+      </div>
+      <div class="tactics sysfig">
+        <header><span>System overview</span>From a printed page to a live figure in real time<em class="era">Before coding agents!</em></header>
+        <div class="sys-scroll">
+          <svg viewBox="0 0 960 406" role="img" aria-label="System overview. A textbook page goes in. Automatically, a segmentation model extracts its objects and converts them to polygons, a multimodal model detects circuit symbols, and GPT analyzes the text; one of four simulators then runs the result, which is drawn back over the page as an augmented diagram. The teacher chooses the augmentation strategy, and can modify which parts of the diagram to simulate and how.">
+            <defs>
+              <marker id="sy-a" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0.6 0.9 L7 4 L0.6 7.1 Z" fill="#1f1f1f"/></marker>
+              <marker id="sy-t" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0.6 0.9 L7 4 L0.6 7.1 Z" fill="#0f766e"/></marker>
+            </defs>
+            <!-- column heads -->
+            <g class="head"><text x="95" y="20">Input</text><text x="340" y="20">Diagram understanding</text><text x="620" y="20">Custom simulators</text><text x="852" y="20">Output</text></g>
+            <g class="rule"><line x1="20" y1="30" x2="170" y2="30"/><line x1="195" y1="30" x2="485" y2="30"/><line x1="520" y1="30" x2="720" y2="30"/><line x1="765" y1="30" x2="940" y2="30"/></g>
+
+            <!-- input: a textbook page with a lens figure -->
+            <rect class="page" x="40" y="62" width="110" height="150" rx="2"/>
+            <g class="tl"><line x1="52" y1="78" x2="124" y2="78"/><line x1="52" y1="87" x2="138" y2="87"/><line x1="52" y1="96" x2="110" y2="96"/><line x1="52" y1="184" x2="138" y2="184"/><line x1="52" y1="193" x2="126" y2="193"/></g>
+            <g class="ik"><line x1="54" y1="140" x2="136" y2="140"/><ellipse cx="95" cy="140" rx="5" ry="22" class="lens"/><path d="M68 140 V122" marker-end="url(#sy-a)"/><path d="M68 122 H95 L128 152 M68 122 L128 156" class="thin"/></g>
+            <text class="cap" x="95" y="232">Textbook page</text><text class="sub" x="95" y="248">a PDF, or a photo of the book</text>
+
+            <!-- understand: three recognisers -->
+            <g transform="translate(-10 0)">
+            <rect class="box" x="205" y="46" width="290" height="76" rx="5"/>
+            <g class="ik"><path d="M236 98 L240 70 L268 66 L276 84 L262 102 Z" fill="#f6ebe5"/><rect x="230" y="60" width="52" height="48" rx="3" class="mask"/><path d="M288 84 H300" marker-end="url(#sy-a)" class="thin"/></g>
+            <g><path d="M308 100 L311 72 L334 68 L341 84 L329 102 Z" fill="none" stroke="#0f766e" stroke-width="1.6"/><g fill="#0f766e"><circle cx="308" cy="100" r="2.4"/><circle cx="311" cy="72" r="2.4"/><circle cx="334" cy="68" r="2.4"/><circle cx="341" cy="84" r="2.4"/><circle cx="329" cy="102" r="2.4"/></g></g>
+            <text class="ttl" x="350" y="66">Objects</text><text class="dsc" x="350" y="83">A segmentation model</text><text class="dsc" x="350" y="98">extracts diagram objects,</text><text class="dsc" x="350" y="113">turns them into polygons</text>
+
+            <rect class="box" x="205" y="134" width="290" height="76" rx="5"/>
+            <g class="ik"><path d="M232 172 H246 l4 -8 l7 16 l7 -16 l7 16 l7 -16 l4 8 H300"/><path d="M314 160 V184 M322 166 V178" /><path d="M300 172 H314 M322 172 H338"/><rect x="242" y="156" width="50" height="32" rx="3" class="mask t"/><rect x="306" y="154" width="24" height="36" rx="3" class="mask t"/></g>
+            <text class="ttl" x="350" y="154">Symbols</text><text class="dsc" x="350" y="171">A multimodal model</text><text class="dsc" x="350" y="186">detects circuit symbols</text><text class="dsc" x="350" y="201">and their connections</text>
+
+            <rect class="box" x="205" y="222" width="290" height="76" rx="5"/>
+            <g class="tl"><line x1="232" y1="244" x2="336" y2="244"/><line x1="232" y1="258" x2="262" y2="258"/><line x1="306" y1="258" x2="336" y2="258"/><line x1="232" y1="272" x2="316" y2="272"/></g>
+            <rect x="266" y="250" width="36" height="16" rx="3" fill="#fff1e6" stroke="#c2410c" stroke-width="1.2"/><text x="284" y="262" class="val">20 cm</text>
+            <text class="ttl" x="350" y="242">Text</text><text class="dsc" x="350" y="259">GPT analyzes the page,</text><text class="dsc" x="350" y="274">recommends a type and</text><text class="dsc" x="350" y="289">extracts the values</text>
+            </g>
+
+            <!-- simulate: four simulators -->
+            <rect class="box" x="520" y="46" width="200" height="54" rx="5"/>
+            <g class="ik"><line x1="534" y1="58" x2="562" y2="58"/><line x1="548" y1="58" x2="560" y2="84" class="thin"/><circle cx="561" cy="86" r="5" fill="#1f1f1f"/><path d="M548 58 V88" class="thin dash"/></g>
+            <text class="ttl" x="580" y="68">Kinematics</text><text class="dsc" x="580" y="85">rigid-body simulator</text>
+            <rect class="box" x="520" y="112" width="200" height="54" rx="5"/>
+            <g class="ik"><ellipse cx="548" cy="139" rx="4" ry="17" class="lens"/><path d="M530 129 H548 L568 147 M530 149 H548 L568 131" class="thin"/></g>
+            <text class="ttl" x="580" y="134">Optics</text><text class="dsc" x="580" y="151">ray-optics simulator</text>
+            <rect class="box" x="520" y="178" width="200" height="54" rx="5"/>
+            <g class="ik"><path d="M534 192 H540 l2 -4 l4 8 l4 -8 l4 8 l2 -4 H564 V220 H553 M545 220 H534 V192" class="thin"/><path d="M553 214 V226 M545 217 V223"/></g>
+            <text class="ttl" x="580" y="200">Circuits</text><text class="dsc" x="580" y="217">circuit-solver simulator</text>
+            <rect class="box" x="520" y="244" width="200" height="54" rx="5"/>
+            <g class="ik"><ellipse cx="549" cy="271" rx="17" ry="11" class="thin dash"/><circle cx="549" cy="271" r="3.4" fill="#e0a800" stroke="none"/><circle cx="564" cy="266" r="3.6" fill="#1f1f1f"/></g>
+            <text class="ttl" x="580" y="266">Animation</text><text class="dsc" x="580" y="283">motion-path simulator</text>
+
+            <!-- output: the same page, live -->
+            <rect class="page" x="792" y="46" width="120" height="122" rx="2"/>
+            <g class="tl"><line x1="804" y1="62" x2="876" y2="62"/><line x1="804" y1="71" x2="898" y2="71"/><line x1="804" y1="152" x2="898" y2="152"/><line x1="804" y1="160" x2="880" y2="160"/></g>
+            <g class="ik"><line x1="806" y1="122" x2="898" y2="122"/><ellipse cx="852" cy="122" rx="5" ry="24" class="lens"/></g>
+            <g fill="none" stroke="#0f766e" stroke-width="1.8" stroke-linejoin="round"><path d="M818 100 H852 L892 140"/><path d="M818 100 L892 146"/><path d="M818 122 V100" marker-end="url(#sy-t)"/><path d="M889 122 V143" marker-end="url(#sy-t)"/></g>
+            <circle cx="818" cy="100" r="7" fill="rgba(20,184,166,.25)" stroke="#0f766e" stroke-width="1.2"/>
+            <rect x="872" y="50" width="36" height="14" rx="7" fill="#fff1e6"/><text x="890" y="60.4" class="live">LIVE</text>
+            <text class="cap" x="852" y="187">Augmented diagram</text>
+            <rect class="sbox" x="762" y="197" width="180" height="101" rx="5"/><path class="shead" d="M762 216 V202 a5 5 0 0 1 5 -5 H937 a5 5 0 0 1 5 5 V216 Z"/><text class="strat" x="852" y="210.5">Augmentation strategies</text>
+            <g class="lst"><text x="788" y="235">Augmented experiments</text><text x="788" y="252">Animated diagrams</text><text x="788" y="269">Bi-directional binding</text><text x="788" y="286">Parameter visualization</text></g>
+            <g fill="#0f766e"><circle cx="777" cy="231" r="2.6"/><circle cx="777" cy="248" r="2.6"/><circle cx="777" cy="265" r="2.6"/><circle cx="777" cy="282" r="2.6"/></g>
+
+            <!-- flow -->
+            <g class="flow">
+              <path d="M152 137 H171 M171 84 V260"/>
+              <path d="M171 84 H192" marker-end="url(#sy-a)"/><path d="M171 172 H192" marker-end="url(#sy-a)"/><path d="M171 260 H192" marker-end="url(#sy-a)"/>
+              <path d="M485 84 H502 M485 172 H502 M485 260 H502 M502 73 V271"/>
+              <path d="M502 73 H517" marker-end="url(#sy-a)"/><path d="M502 139 H517" marker-end="url(#sy-a)"/><path d="M502 205 H517" marker-end="url(#sy-a)"/><path d="M502 271 H517" marker-end="url(#sy-a)"/>
+              <path d="M720 73 H742 M720 139 H742 M720 205 H742 M720 271 H742 M742 73 V271"/>
+              <path d="M742 121 H789" marker-end="url(#sy-a)"/>
+            </g>
+
+            <!-- who does what: everything up to the simulators is automatic; the teacher only chooses the strategy -->
+            <g class="auto"><path d="M20 318 V326 H720 V318"/><text class="autot" x="20" y="346">Automatic</text><text class="dsc it" x="20" y="364">our image-to-simulation algorithm</text></g>
+            <rect class="lane" x="762" y="336" width="180" height="66" rx="6"/>
+            <g class="ik"><circle cx="786" cy="358" r="7" fill="#fdfcf8"/><path d="M772 388 C772 372 800 372 800 388" fill="#fdfcf8"/></g>
+            <text class="ttl" x="810" y="364">The teacher</text><text class="dsc" x="810" y="381">chooses the strategy</text>
+            <g class="user"><path d="M852 334 V302" marker-end="url(#sy-t)"/></g>
+            <g class="user"><path d="M762 352 H340 V302" marker-end="url(#sy-t)"/><path d="M620 352 V302" marker-end="url(#sy-t)"/></g>
+            <text class="dsc it mid" x="482" y="369">can modify which parts of the diagram to simulate, and how</text>
+          </svg>
         </div>
-    </div>
+      </div>
+    </section>
+
+    <section id="s3">
+      <h2><span class="no">3</span>Augmentation strategies</h2>
+      <p class="measure">A diagram can be augmented in four ways. The teacher chooses one; each is taken in turn below.</p>
+      <figure class="clip wide strat-fig">
+        <img class="media" src="assets/img/strategies.webp" alt="Four sketches, one for each augmentation strategy: a pendulum hitting a block, a body moving round a circle, a skier with values and an equation that change together, and a circuit with a curve plotted beside it." width="1756" height="456" loading="lazy" decoding="async">
+        <figcaption>Our four augmentation strategies.</figcaption>
+      </figure>
+    </section>
+
+    <section id="s3-1">
+      <h2 class="sub"><span class="no">3.1</span>Augmented experiments</h2>
+      <p class="measure">In an <b class="term">augmented experiment</b> the diagram obeys the laws it illustrates: move an object or change a value, and the result follows at once.</p>
+      <div class="case">
+        <div><h3>Optics</h3><p>Drag the object or a focal point. The rays and the image follow the thin-lens law.</p></div>
+      </div>
+      <figure class="clip wide">
+        <video class="media" data-v="assets/v/demo_optics_tree" data-sd="640" width="1280" height="500" muted loop playsinline preload="none" aria-label="In the system, on a tablet: the tree in the lens figure is dragged toward the lens and the rays follow."></video>
+        <figcaption>The same figure in the system, on a tablet.</figcaption>
+      </figure>
+      <details class="trylive">
+        <summary>Try a simple version</summary>
+        <figure class="sim wide" data-sim="fig_optics">
+        <div class="sim-text" hidden></div>
+        <div class="sim-stage" style="aspect-ratio:1104/411"></div>
+        <div class="sim-bar"><p class="sim-hint" aria-live="polite"></p><div class="sim-controls"></div></div>
+        <figcaption><span class="fno">Figure 3</span>Image formation by a thin lens. Drag the tree, or a focal point. <span class="live">Live</span></figcaption>
+        </figure>
+      </details>
+      <div class="case">
+        <div><h3>Circuits</h3><p>Change a printed value. The current and the potentials follow Ohm’s law around the loop.</p></div>
+      </div>
+      <figure class="clip wide">
+        <video class="media" data-v="assets/v/demo_circuit_values" data-sd="640" width="1280" height="720" muted loop playsinline preload="none" aria-label="In the system, on a tablet: a value printed beside a circuit is changed and the colours of the wires change."></video>
+        <figcaption>A printed value is changed, and the wires change colour with the potential.</figcaption>
+      </figure>
+    </section>
+
+    <section id="s4">
+      <h2 class="sub"><span class="no">3.2</span>Animated diagrams</h2>
+      <p class="measure">An <b class="term">animated diagram</b> needs no simulator: select an object and a line, and the object loops along the line. It works on any figure, whatever its subject.</p>
+      <div class="case">
+        <div><h3>Orbit</h3><p>Select the planet, then its printed orbit. The planet travels round it.</p></div>
+      </div>
+      <figure class="clip wide">
+        <video class="media" data-v="assets/v/demo_animated_orbit" data-sd="640" width="1280" height="720" muted loop playsinline preload="none" aria-label="In the system, on a tablet: a planet moves along its printed orbit."></video>
+        <figcaption>A planet on its printed orbit, in the system.</figcaption>
+      </figure>
+      <div class="case">
+        <div><h3>Light rays</h3><p>Select a ray. Light travels along it from the source.</p></div>
+      </div>
+      <figure class="clip wide">
+        <video class="media" data-v="assets/v/demo_animated_light" data-sd="640" width="1280" height="720" muted loop playsinline preload="none" aria-label="In the system, on a tablet: light travels along the printed rays."></video>
+        <figcaption>Light along the printed rays, in the system.</figcaption>
+      </figure>
+    </section>
+
+    <section id="s5">
+      <h2 class="sub"><span class="no">3.3</span>Bi-directional binding</h2>
+      <p class="measure">In <b class="term">bi-directional binding</b> a number in the text is bound to the diagram: drag the number and the simulation runs again, or move the object and the number changes. Here the compression printed in the exercise is dragged, and the spring follows.</p>
+      <figure class="clip wide">
+        <video class="media" data-v="assets/v/demo_binding_spring" data-sd="640" width="1280" height="712" muted loop playsinline preload="none" aria-label="In the system, on a tablet: the compression printed in the exercise is dragged with a pencil and the spring in the figure follows."></video>
+        <figcaption>A number in the exercise is dragged, and the spring follows.</figcaption>
+      </figure>
+    </section>
+
+    <section id="s6">
+      <h2 class="sub"><span class="no">3.4</span>Parameter visualization</h2>
+      <p class="measure">In <b class="term">parameter visualization</b> the teacher picks a value of the running simulation, and it is plotted against time beside the diagram. Here the angle of a pendulum is drawn as a curve while it swings.</p>
+      <figure class="clip wide">
+        <video class="media" data-v="assets/v/demo_pendulum_graph" data-sd="640" width="1280" height="720" muted loop playsinline preload="none" aria-label="In the system, on a tablet: the angle of the pendulum in the figure is plotted as it swings."></video>
+        <figcaption>The angle of a pendulum, plotted by the system as it swings.</figcaption>
+      </figure>
+    </section>
+
+    <section id="s7">
+      <h2><span class="no">4</span>Evaluation <small>in 2024</small></h2>
+      <div class="stats">
+        <div class="stat"><b>200</b><span>textbook diagrams tested</span></div>
+        <div class="stat"><b>86%</b><span>of objects segmented from one click</span></div>
+        <div class="stat"><b>92.7</b><span>usability score (SUS), 12 students</span></div>
+        <div class="stat"><b>12</b><span>physics instructors interviewed</span></div>
+      </div>
+      <div class="bars two" data-reveal>
+        <div><h3>Kinematics</h3>
+          <div class="bar"><span>Object segmentation</span><i style="--v:86"></i><em>86%</em></div>
+          <div class="bar"><span>Polygon generation</span><i style="--v:72"></i><em>72%</em></div>
+          <div class="bar"><span>Polygon placement</span><i style="--v:70"></i><em>70%</em></div>
+          <div class="bar total"><span>Simulation</span><i style="--v:64"></i><em>64%</em></div>
+        </div>
+        <div><h3>Animation</h3>
+          <div class="bar"><span>Object segmentation</span><i style="--v:86"></i><em>86%</em></div>
+          <div class="bar"><span>Line segmentation</span><i style="--v:70"></i><em>70%</em></div>
+          <div class="bar total"><span>Animation</span><i style="--v:66"></i><em>66%</em></div>
+        </div>
+        <div><h3>Optics</h3>
+          <div class="bar"><span>Object segmentation</span><i style="--v:86"></i><em>86%</em></div>
+          <div class="bar total"><span>Simulation</span><i style="--v:44"></i><em>44%</em></div>
+        </div>
+        <div><h3>Circuits</h3>
+          <div class="bar"><span>Line detection</span><i style="--v:45"></i><em>45%</em></div>
+          <div class="bar"><span>Symbol recognition</span><i style="--v:72"></i><em>72%</em></div>
+          <div class="bar total"><span>Simulation</span><i style="--v:40"></i><em>40%</em></div>
+          <div class="bar total"><span>With minor edits</span><i style="--v:62"></i><em>62%</em></div>
+        </div>
+        <div><h3>Usefulness rated by students, 1 to 7</h3>
+          <div class="bar"><span>Parameter visualization</span><i style="--v:96.7"></i><em>6.8</em></div>
+          <div class="bar"><span>Bi-directional binding</span><i style="--v:95"></i><em>6.7</em></div>
+          <div class="bar"><span>Animated diagrams</span><i style="--v:86.7"></i><em>6.2</em></div>
+          <div class="bar"><span>Augmented experiments</span><i style="--v:83.3"></i><em>6.0</em></div>
+        </div>
+        <div><h3>What instructors said</h3>
+          <ul class="said">
+            <li>It complements videos and online simulators.</li>
+            <li>It reaches cases a live experiment cannot.</li>
+            <li>Students explore on their own and ask better questions.</li>
+            <li>A simulation must be verified before class.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="press">
+      <h2><span class="no">5</span>In the news</h2>
+      <div class="clippings">
+        <a class="clipping" href="https://phys.org/news/2024-11-textbooks-alive-interactive-ai-tool.html"><span class="paper">Phys.org</span><span class="headline">Textbooks come alive with new, interactive AI tool</span><span class="when">November 2024 <b>Read ↗</b></span></a>
+        <a class="clipping" href="https://www.bgr.com/science/new-interactive-ai-tool-makes-textbooks-come-to-life/"><span class="paper">BGR</span><span class="headline">New Interactive AI Tool Makes Textbooks Come To Life</span><span class="when">23 November 2024 <b>Read ↗</b></span></a>
+        <a class="clipping" href="https://www.thebrighterside.news/post/science-textbooks-come-alive-via-new-interactive-ai-technology/"><span class="paper">The Brighter Side of News</span><span class="headline">Science textbooks come alive via new, interactive AI technology</span><span class="when">5 November 2024 <b>Read ↗</b></span></a>
+        <a class="clipping" href="https://www.azorobotics.com/News.aspx?newsID=15437"><span class="paper">AZoRobotics</span><span class="headline">Interactive Physics: A New Tool for Students</span><span class="when">4 November 2024 <b>Read ↗</b></span></a>
+      </div>
+    </section>
+
+    <section id="beyond">
+      <h2><span class="no">6</span>2026 and beyond</h2>
+      <p class="measure">I worked on this project in 2024, before coding agents and video world models took off. 2026 and beyond offers so many exciting possibilities for this vision. <b>Imagine if each object in a diagram produced realistic motion and secondary animation, with no pre-programmed simulators like the ones in Augmented Physics.</b> Think of a world model inside each diagram, where the diagram reacts to any kind of user input or counterfactual.</p>
+      <div class="clip-row pair">
+        <figure class="clip">
+          <video class="media" data-v="assets/v/next_ski_flat" data-sd="640" width="1280" height="822" muted loop playsinline preload="none" aria-label="A ski-jump figure from a textbook. The skier rides the ramp, flies off the lip and lands on flat ground, sliding to a stop."></video>
+          <figcaption><b>Flat ground.</b> The skier lands, stumbles and slides to a stop.</figcaption>
+        </figure>
+        <figure class="clip">
+          <video class="media" data-v="assets/v/next_ski_snow" data-sd="640" width="1280" height="822" muted loop playsinline preload="none" aria-label="The same ski-jump figure. A block of snow is dragged onto the ground where the skier lands; the skier flies off the lip and lands in it, and the snow bursts."></video>
+          <figcaption><b>Snow block.</b> A block of snow is dragged under the landing. The skier plunges in and the snow bursts.</figcaption>
+        </figure>
+      </div>
+      <p style="margin-top:14px">Notice the secondary animation: the same skier lands differently on a flat surface and in a block of snow, with no predefined behaviours. Beyond physics, this could apply to subjects like biology.</p>
+      <figure class="clip wide narrowclip">
+        <video class="media" data-v="assets/v/next_synapse_right" data-sd="400" width="640" height="916" muted loop playsinline preload="none" aria-label="A page of a biology textbook on synaptic transmission. Its three-dimensional figure of a synapse zooms in to the vesicles and receptors."></video>
+        <figcaption>A biology page on synaptic transmission. The figure of the synapse zooms in when asked.</figcaption>
+      </figure>
+    </section>
+
+    <section id="video">
+      <h2><span class="no">V</span>Video</h2>
+      <div class="video-frame"><button class="yt-facade" type="button" data-yt="MOdSeUp8YcE" aria-label="Play the Augmented Physics video"><img src="https://i.ytimg.com/vi_webp/MOdSeUp8YcE/maxresdefault.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button></div>
+    </section>
+
+    <section id="reference">
+      <h2><span class="no">R</span>Reference</h2>
+      <pre><button class="copy" type="button">Copy</button><code>@inproceedings{gunturu2024augmented,
+  title     = {Augmented Physics: Creating Interactive and Embedded Physics
+               Simulations from Static Textbook Diagrams},
+  author    = {Gunturu, Aditya and Wen, Yi and Zhang, Nandi and
+               Thundathil, Jarin and Kazi, Rubaiat Habib and Suzuki, Ryo},
+  booktitle = {Proceedings of the 37th Annual ACM Symposium on User
+               Interface Software and Technology},
+  series    = {UIST '24},
+  year      = {2024},
+  publisher = {Association for Computing Machinery},
+  address   = {New York, NY, USA},
+  doi       = {10.1145/3654777.3676392}
+}</code></pre>
+    </section>
+
+    <div class="folio"><span>Augmented Physics</span><span>UIST 2024</span></div>
+  </main>
+  <script type="module" src="assets/site.js"></script>
 </body>
 </html>
