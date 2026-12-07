@@ -1,0 +1,201 @@
+/* MapStory page: what the Augmented Physics book layout (styles.css + book.css, copied with MapStory's blue-teal)
+   does not already have. */
+
+/* header */
+.book .opener h1 { font-size: clamp(36px, 5.4vw, 56px); }
+.book .venue-logo.venue-uist25 { height: 34px; } .book .venue-logo.venue-ucalgary { height: 54px; } .book .venue-logo.venue-adobe-full { height: 22px; }
+@media (max-width: 600px) { .book .venue-logo.venue-uist25 { height: 26px; } .book .venue-logo.venue-ucalgary { height: 44px; } .book .venue-logo.venue-adobe-full { height: 18px; } .book .venue { gap: 16px; } }
+.book .herofig { margin-top: 22px; }
+.book .herofig figcaption { font-size: 19px; font-style: italic; text-align: center; color: #3f3c35; }
+
+/* short line under a heading */
+.book section > .measure { margin-bottom: 14px; }
+.book .credit { font: 13.5px/1.45 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #7a7668; margin: 10px 0 0; }
+.book .credit a { color: var(--teal); }
+.links-row { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+
+/* galleries: every card the same 16:9 frame */
+.book .clip-row { margin-top: 0; }
+.book .clip-row .media { aspect-ratio: 16 / 9; object-fit: cover; }
+.gallery { gap: 14px; }
+.book .clip-row .clip figcaption { font-size: 15.5px; padding: 7px 11px 9px; }
+.still { display: inline-block; margin-left: 4px; padding: 0 6px 1px; border-radius: 999px; background: #ece8dc; color: #7a7668;
+  font: 700 10px/16px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: .06em; text-transform: uppercase; vertical-align: 1px; }
+
+/* 2: script, breakdown, animation side by side */
+.story3 { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr) minmax(0, 1.55fr); gap: 20px; align-items: start; }
+.story3 .k { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font: 800 12px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: .09em; text-transform: uppercase; color: var(--teal); }
+.story3 .k span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 12px; letter-spacing: 0; }
+.script { margin: 0; padding: 12px 14px; background: #f8f6ee; border-left: 3px solid var(--teal-accent); font: italic 18px/1.45 var(--serif); color: #33312b; }
+.blocks { list-style: none; margin: 0; padding: 6px; background: #22242a; border-radius: 8px; font: 13px/1.32 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #e7e7ea; }
+.blocks li { display: flex; align-items: baseline; gap: 8px; padding: 5px 8px 6px; border-radius: 5px; border: 1px solid transparent; }
+.blocks li + li { margin-top: 3px; }
+.blocks i { flex: none; width: 70px; text-align: center; padding: 1px 8px 2px; border-radius: 6px; font: 600 11.5px/1.35 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #1f1f1f; }
+.blocks .c-cam { background: #f5d0f5; } .blocks .c-anim { background: #cdeccd; } .blocks .c-hl { background: #fbe7b0; } .blocks .c-style { background: #dcd7fb; }
+.blocks li.on { background: rgba(6, 182, 212, .16); border-color: rgba(6, 182, 212, .7); }
+.blocks li.added { border: 1px dashed #8a8c94; }
+.blocks li em { display: block; margin-top: 2px; font-size: 11px; font-style: normal; letter-spacing: .04em; text-transform: uppercase; color: #9fa2ab; }
+.story3 .clip { margin: 0; }
+.book .strip { margin-top: 18px; }
+.book .strip .media { background: transparent; }
+@media (max-width: 900px) { .story3 { grid-template-columns: 1fr 1fr; } .story3 .step:last-child { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .story3 { grid-template-columns: 1fr; } .script { font-size: 17px; } }
+
+/* two figures side by side at the same height: each column as wide as its picture's aspect ratio */
+.duo { display: flex; gap: 16px; align-items: flex-start; margin: 18px 0; }
+.duo > :first-child { flex: calc(var(--a)) 1 0; min-width: 0; } .duo > :last-child { flex: calc(var(--b)) 1 0; min-width: 0; }
+.duo .clip { margin: 0; }
+.duo .media { aspect-ratio: auto; }
+.duo .clip figcaption { font-size: 15.5px; padding: 7px 11px 9px; }
+.duo figcaption b { color: var(--teal); }
+@media (max-width: 600px) { .duo { flex-direction: column; align-items: stretch; } .duo > * { flex: none !important; } .duo .clip:first-child img[width="482"], .duo .clip:first-child img[width="415"] { max-height: 460px; width: auto; margin: 0 auto; } }
+
+/* 4: the editing section stands out a little */
+.book section.feature { margin-top: 44px; padding: 22px 24px 18px; background: #f3f8f9; border: 1px solid #cfe3e8; border-radius: 6px; }
+.book section.feature h2 { font-size: 28px; }
+.book .edit-h { margin: 22px 0 8px; font: 800 12px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: .09em; text-transform: uppercase; color: var(--teal); }
+.feature .duo { margin-top: 0; }
+.canedit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 20px; margin: 16px 0 0; padding: 0; list-style: none; font: 14px/1.4 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #55524a; }
+.canedit li { padding-left: 11px; border-left: 3px solid var(--teal-accent); }
+.canedit b { display: block; color: var(--paper-ink); font-size: 14.5px; margin-bottom: 1px; }
+@media (max-width: 760px) { .canedit { grid-template-columns: 1fr 1fr; } .book section.feature { padding: 16px 12px 14px; margin-left: -6px; margin-right: -6px; } }
+
+/* 5: the nine primitives, three rows of three */
+.prims h3 { margin: 18px 0 8px; font: 800 12px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: .09em; text-transform: uppercase; color: var(--teal); }
+.prims h3:first-child { margin-top: 4px; }
+.prims .clip-row, .styles { gap: 14px; }
+.styles + .styles { margin-top: 14px; }
+@media (max-width: 600px) { .prims .clip-row.three, .styles.clip-row.three { grid-template-columns: 1fr 1fr; gap: 10px; } }
+
+/* 7: system figure extras */
+.sysfig .cat { stroke-width: 1.2; } .sysfig .cat.cam { fill: #fbeafb; stroke: #e2b9e2; } .sysfig .cat.hl { fill: #fdf3d8; stroke: #ecd59a; } .sysfig .cat.an { fill: #e6f5e6; stroke: #b8dcb8; }
+.sysfig .box.r { fill: #eef6f8; stroke: #c3dde4; }
+.sysfig .tlbox { fill: #f6f4ea; stroke: #d5cfbc; stroke-width: 1.2; }
+.sysfig .ruler, .sysfig .ticks line { stroke: #8a8576; stroke-width: 1.2; }
+.sysfig .playhead { stroke: var(--teal); stroke-width: 1.6; }
+.sysfig .blk { font: 600 9.5px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f1f1f; }
+.sysfig .quote { font: 700 30px var(--serif); fill: var(--teal); }
+
+/* 8 */
+.book #s9 .bars.two { margin-top: 16px; }
+
+/* abstract */
+.abstract-text { font-size: 17.5px; line-height: 1.55; color: #33312b; }
+
+/* phones */
+@media (max-width: 600px) {
+  .book .herofig figcaption { font-size: 17px; }
+  .book .clip-row.four { gap: 10px; }
+  .book .clip-row .clip figcaption, .duo .clip figcaption { font-size: 14px; padding: 6px 9px 8px; }
+  .book .links { gap: 6px; }
+}
+
+.book .clip-row .clip figcaption b { margin-right: 0; }
+.blocks li span { min-width: 0; }
+/* phones: the two-up grids are too narrow for the quality chip; those clips follow the choice made on any wide clip */
+@media (max-width: 600px) { .clip-row .vwrap > .vq { display: none; } .duo .clip:first-child .media[width="482"], .duo .clip:first-child .media[width="415"] { max-height: 420px; width: auto; max-width: 100%; margin: 0 auto; } }
+.paperfig img { display: block; width: 100%; height: auto; background: #fff; }
+.paper-panel { display: block; width: 100%; height: auto; }
+
+/* ---------- map-centric look: a printed map sheet rather than a textbook page ---------- */
+:root { --sea: #e4eef0; --land: #f6f2e6; --contour: #8fb0ab; --route: #c2410c; }
+/* the table under the sheet is a contour map */
+body.book { background: var(--sea) url("assets/img/contours.svg") 0 0 / 720px 720px repeat; }
+/* the sheet: warm land colour, a double neatline like a printed map, small corner ticks */
+.page { background: var(--land); box-shadow: 0 0 0 1px #2b3a3c, 0 0 0 5px var(--land), 0 0 0 6px #2b3a3c, 0 18px 40px rgba(20, 50, 56, .18); border-radius: 0; }
+.page::before { display: none; }
+.runhead { border-bottom: 1px solid #2b3a3c; }
+.runhead-right { display: flex; align-items: center; gap: 14px; }
+.coords { font: 500 11px "JetBrains Mono", ui-monospace, monospace; letter-spacing: .02em; text-transform: none; color: #6f7f80; }
+.compass { width: 15px; height: 20px; flex: none; }
+.compass path { fill: var(--teal); } .compass text { font: 800 8px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #2b3a3c; text-anchor: middle; }
+
+/* sections are stops on a route: the number is a map pin, and a dashed route runs from one pin to the next */
+.book main > section { position: relative; }
+.book h2 .no { position: relative; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  background: var(--teal); color: #fff; font-size: 14px; box-shadow: 0 2px 4px rgba(14, 116, 144, .3); }
+@media (min-width: 901px) {
+  .book main > section[id^="s"]:not(:last-of-type)::before { content: ""; position: absolute; left: 14px; top: 40px; bottom: -34px; border-left: 2px dashed rgba(194, 65, 12, .45); pointer-events: none; z-index: 0; }
+  .book main > section[id^="s"] > *:not(h2) { position: relative; }
+  .book main > section[id^="s"] > h2, .book main > section[id^="s"] > :not(h2) { margin-left: 44px; }
+}
+/* figures sit in a thin dark frame, like insets on a map */
+.book .clip, .book .sim { border-color: #2b3a3c33; }
+.book figcaption .fno { color: var(--route); }
+@media (max-width: 600px) {
+  .runhead-right { flex-direction: row !important; align-items: center !important; gap: 8px !important; }
+  .runhead .coords { display: none; }
+  .compass { width: 12px; height: 16px; }
+}
+/* map pin, rebuilt: a round head with the number centred in it, and a point below */
+.book h2 .no { transform: none; width: 30px; height: 30px; border-radius: 50%; margin-bottom: 8px; font-size: 14px; font-weight: 800; line-height: 1;
+  display: grid; place-items: center; overflow: visible; box-shadow: none; }
+.book h2 .no::after { content: ""; position: absolute; left: 50%; top: 24px; width: 0; height: 0; transform: translateX(-50%); font-size: 0;
+  border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 13px solid var(--teal); }
+.book h2.sub .no::after { border-top-color: var(--teal); }
+/* the pin sits in the margin, over the route line, so the dashed route runs from each pin's point to the next pin */
+@media (min-width: 901px) {
+  .book main > section[id^="s"] > h2 { margin-left: 0 !important; }
+  .book main > section[id^="s"] > h2 .no { margin-right: 2px; }
+  .book main > section[id^="s"]:not(:last-of-type)::before { left: 14px; top: 44px; }
+}
+
+/* full-bleed: no sheet floating on a background; the page is one surface edge to edge */
+body.book { background: var(--land); }
+.page { max-width: 1120px; margin: 0 auto; box-shadow: none !important; background: transparent; padding-top: 26px; }
+.page::before, .page::after { display: none !important; }
+/* the wandering route replaces the straight dashed line */
+.book main > section[id^="s"]::before { display: none !important; content: none !important; }
+main { position: relative; }
+.route-line { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 0; overflow: visible; }
+.route-line path { fill: none; stroke: rgba(194, 65, 12, .5); stroke-width: 2; stroke-dasharray: 8 16; stroke-linecap: round; }
+.book main > section > h2 { position: relative; z-index: 1; }
+
+/* the formative-study findings set on a paper scroll, rolled at top and bottom, with a waypoint marker */
+.scroll-note { position: relative; margin: 26px 8px 8px; padding: 26px 34px 24px 82px;
+  background: linear-gradient(90deg, rgba(150, 110, 60, .10), rgba(255, 255, 255, 0) 12%, rgba(255, 255, 255, 0) 88%, rgba(150, 110, 60, .10)), #f8efd9;
+  border-left: 1px solid #e3d3ae; border-right: 1px solid #e3d3ae; box-shadow: 0 6px 16px rgba(60, 40, 10, .08); }
+.scroll-note::before, .scroll-note::after { content: ""; position: absolute; left: -8px; right: -8px; height: 18px; border-radius: 9px;
+  background: linear-gradient(180deg, #f3e3bd 0%, #fbf3df 35%, #dcc493 75%, #c9ad74 100%); box-shadow: 0 2px 4px rgba(60, 40, 10, .18); }
+.scroll-note::before { top: -10px; } .scroll-note::after { bottom: -10px; }
+.scroll-note p { margin: 0 0 12px; font-size: 18px; line-height: 1.55; color: #3d3220; }
+.scroll-note p:last-child { margin-bottom: 0; }
+.scroll-note .waypoint { position: absolute; left: 28px; top: 26px; width: 32px; height: 42px; }
+
+@media (max-width: 600px) { .scroll-note { padding: 22px 18px 20px 18px; } .scroll-note .waypoint { position: static; display: block; width: 24px; height: 32px; margin-bottom: 8px; } }
+/* the waypoint is pinned through the scroll's top roll, so the text keeps the full width */
+.scroll-note { padding: 30px 34px 24px; }
+.scroll-note .waypoint { position: absolute; left: 50%; top: -30px; width: 30px; height: 39px; transform: translateX(-50%); z-index: 2;
+  filter: drop-shadow(0 2px 2px rgba(60, 30, 10, .3)); }
+@media (max-width: 600px) { .scroll-note { padding: 28px 18px 20px; } .scroll-note .waypoint { position: absolute; display: block; top: -26px; width: 26px; height: 34px; margin: 0; } }
+/* an engraved compass rose in sepia ink instead of a modern pin; back at the left, close to the text */
+.scroll-note { padding: 26px 34px 24px 84px; }
+.scroll-note .waypoint { left: 22px; top: 22px; width: 48px; height: 48px; transform: none; filter: none; }
+.waypoint .ring { fill: none; stroke: #6b4e2a; stroke-width: 1.1; }
+.waypoint .ring.thin { stroke-width: .6; stroke-dasharray: 1.2 1.6; }
+.waypoint .pt.dark { fill: #6b4e2a; } .waypoint .pt.light { fill: #f8efd9; stroke: #6b4e2a; stroke-width: .7; }
+.waypoint .pt.small { fill: #9c7a4b; }
+.waypoint .north { fill: #9b2f1a; } .waypoint .hub { fill: #f8efd9; stroke: #6b4e2a; stroke-width: .8; }
+.waypoint path, .waypoint circle:not(.ring):not(.hub) { }
+@media (max-width: 600px) { .scroll-note { padding: 22px 18px 20px; } .scroll-note .waypoint { position: static; width: 38px; height: 38px; margin-bottom: 6px; } }
+/* the modern pin again, at the left and close to the text */
+.scroll-note { padding: 26px 34px 24px 70px; }
+.scroll-note .waypoint { left: 28px; top: 28px; width: 26px; height: 34px; }
+.scroll-note .waypoint path { fill: var(--route, #c2410c); } .scroll-note .waypoint circle { fill: #f8efd9; stroke: none; }
+@media (max-width: 600px) { .scroll-note { padding: 22px 18px 20px; } .scroll-note .waypoint { position: static; width: 22px; height: 29px; margin-bottom: 6px; } }
+/* the note, modern: a clean card instead of a paper scroll */
+.scroll-note { margin: 22px 0 6px; padding: 20px 26px 20px 64px; background: #fff; border: 1px solid rgba(14, 116, 144, .16); border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(16, 40, 48, .05), 0 8px 24px rgba(16, 40, 48, .06); }
+.scroll-note::before, .scroll-note::after { display: none; content: none; }
+.scroll-note p { color: var(--paper-ink); font-size: 17.5px; }
+.scroll-note .waypoint { left: 24px; top: 22px; width: 24px; height: 31px; }
+.scroll-note .waypoint circle { fill: #fff; }
+@media (max-width: 600px) { .scroll-note { padding: 18px 16px; } }
+.book .em-edit { font-weight: 700; color: var(--route, #c2410c); font-style: normal; }
+/* the subtitle in the same typeface as the MapStory title */
+.book h1 + .sub, .book .opener .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-style: normal; font-weight: 600; letter-spacing: -.01em; font-size: 24px; color: #4a5a5e; }
+@media (max-width: 600px) { .book h1 + .sub, .book .opener .sub { font-size: 19px; } }
+.book .venue-logo.venue-uw { height: 26px; } @media (max-width: 600px) { .book .venue-logo.venue-uw { height: 20px; } }
+/* bigger UIST and Adobe logos, as on the Augmented Physics page */
+.book .venue-logo.venue-uist25 { height: 44px; } .book .venue-logo.venue-adobe-full { height: 30px; }
+@media (max-width: 600px) { .book .venue-logo.venue-uist25 { height: 34px; } .book .venue-logo.venue-adobe-full { height: 25px; } }

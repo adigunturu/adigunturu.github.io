@@ -1,0 +1,229 @@
+/* The textbook version: the whole page is set as a chapter of a physics textbook, and its figures are live.
+   Loaded after styles.css, whose figure, clip and live-diagram rules it reuses. */
+:root { --rule: #d9d3c2; --note: #0b6fa4; --note-tint: #e8f3f9; --ex: #7a4b00; --ex-tint: #fbf1dd; --tac-tint: #f1efe4; }
+body.book { background: #e7e3d8; font-family: var(--serif); font-size: 19px; line-height: 1.5; color: var(--paper-ink); }
+.page { position: relative; max-width: 1060px; margin: 26px auto 40px; padding: 30px 64px 46px; background: var(--paper);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 14px 40px rgba(60, 50, 20, .16); border-radius: 3px; }
+.page::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 28px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(60, 50, 20, .07), rgba(60, 50, 20, 0)); border-radius: 3px 0 0 3px; }
+.book a { color: var(--teal); }
+.book p { margin: 0 0 12px; }
+.book h1, .book h2, .book h3, .runhead, .book .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+
+/* running head and folio */
+.runhead { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; margin-bottom: 30px;
+  border-bottom: 1px solid var(--rule); font-size: 11.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #8a8576; }
+.runhead b { color: var(--teal); }
+.runhead { align-items: center; flex-wrap: wrap; gap: 6px 14px; }
+.runhead > span { white-space: nowrap; }
+.runhead-right { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+.runhead .pill { text-transform: none; letter-spacing: 0; }
+.folio { margin-top: 34px; padding-top: 10px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between;
+  font: 700 12px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #8a8576; letter-spacing: .06em; }
+
+/* chapter opener */
+.opener { margin-bottom: 22px; }
+.book h1 { margin: 0; font-size: clamp(34px, 5vw, 54px); line-height: 1.02; letter-spacing: -.02em; color: var(--paper-ink); }
+.book h1 + .sub { margin: 10px 0 0; font: italic 23px/1.3 var(--serif); color: #55524a; }
+.byline { margin: 16px 0 0; font-size: 17px; color: #55524a; }
+.byline a { font-weight: 600; }
+.byline sup { font-size: .65em; color: #8a8576; }
+.book .venue { justify-content: flex-start; margin: 14px 0 0; gap: 22px; }
+.book .venue-logo.venue-uist { height: 52px; } .book .venue-logo.venue-ucalgary { height: 54px; } .book .venue-logo.venue-adobe-full { height: 22px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+.links .button { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; min-height: 36px; padding: 6px 14px; }
+
+
+/* sections */
+.book section { margin-top: 38px; }
+.book h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 25px; line-height: 1.15; color: var(--teal); letter-spacing: -.01em; }
+.book h2 .no { flex: none; padding: 5px 9px 4px; background: var(--teal); color: #fff; border-radius: 3px; font-size: 17px; letter-spacing: 0; }
+.book h3 { margin: 22px 0 6px; font-size: 16px; color: var(--paper-ink); }
+.book b.term { font-weight: 700; color: var(--paper-ink); }
+.measure { max-width: 620px; }
+.measure::after { content: ""; display: block; clear: both; }
+
+/* the margin column: small figures and notes beside the text */
+.margin { float: right; clear: right; width: 276px; margin: 4px 0 16px 34px; }
+.margin .clip figcaption, .margin figcaption { font-size: 14.5px; padding: 7px 10px 9px; }
+.book .withmargin { max-width: none; }
+.book .withmargin > p, .book .withmargin > .eq, .book .withmargin > ul, .book .withmargin > ol, .book .withmargin > .tactics, .book .withmargin > .example { max-width: 620px; }
+/* the opening: one question, centred on the height of the note beside it */
+.book .withmargin.lead { display: flex; flex-direction: row-reverse; align-items: center; gap: 34px; margin-bottom: 18px; }
+.withmargin.lead .margin { float: none; flex: none; margin: 0; }
+.withmargin.lead .note { margin: 0; }
+.book .withmargin.lead > .ask { flex: 1; max-width: none; margin: 0; font-weight: 700; font-size: 1.25em; line-height: 1.25; }
+@media (max-width: 900px) { .book .withmargin.lead { flex-direction: column-reverse; align-items: stretch; gap: 12px; } }
+.note { margin: 0 0 14px; padding: 10px 12px 11px; background: var(--note-tint); border-left: 3px solid var(--note); font-size: 15.5px; line-height: 1.42; color: #23404f; }
+.note b:first-child { font: 800 11.5px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: .09em; color: var(--note); margin-right: 5px; }
+.note cite { display: block; margin-top: 4px; font-style: normal; font-size: 13.5px; color: #4f6b7a; }
+
+/* figures */
+.book figure.wide { clear: both; margin: 20px auto 22px; }
+.book .sim, .book .clip { box-shadow: 0 1px 0 rgba(0, 0, 0, .03); }
+.book figcaption { font-family: var(--serif); font-size: 16.5px; line-height: 1.4; color: #4a473f; }
+.book .sim > figcaption { background: #f8f6ee; }
+.book figcaption .fno, .tabcap .fno { font: 800 11.5px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: .07em; text-transform: uppercase; color: var(--teal); margin-right: 7px; }
+.book .clip figcaption::before { content: none; }
+.live { display: inline-block; margin-left: 6px; padding: 1px 7px 2px; border-radius: 999px; background: var(--hot-tint); color: var(--hot);
+  font: 800 10.5px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; vertical-align: 1px; }
+.book .sim-hint, .book .sim-btn, .book .steps { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+
+/* equations */
+.eq { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 12px 0 14px; padding: 0 0 0 28px; font-size: 21px; font-style: italic; }
+.eq .n { font: 400 15px var(--serif); font-style: normal; color: #6f6b5f; }
+.frac { display: inline-flex; flex-direction: column; text-align: center; vertical-align: middle; font-size: .92em; line-height: 1.15; margin: 0 3px; }
+.frac span:first-child { border-bottom: 1px solid currentColor; padding: 0 4px 1px; }
+.frac span:last-child { padding: 1px 4px 0; }
+.eq .rm { font-style: normal; }
+
+/* tactics box, worked example, table */
+.tactics, .example { clear: left; margin: 16px 0 18px; border: 1px solid #ddd6c2; border-radius: 3px; overflow: hidden; }
+.tactics > header, .example > header { padding: 6px 12px; font: 800 12px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.tactics > header { background: var(--teal); color: #fff; } .tactics > header span { opacity: .8; margin-right: 8px; }
+.tactics ol { list-style: none; counter-reset: t; margin: 0; padding: 10px 14px 12px; background: var(--tac-tint); }
+.tactics li { counter-increment: t; position: relative; padding: 3px 0 3px 34px; font-size: 17px; line-height: 1.4; }
+.tactics li::before { content: counter(t); position: absolute; left: 0; top: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--teal); color: #fff;
+  display: grid; place-items: center; font: 700 12.5px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+.tactics li b { color: var(--paper-ink); }
+/* the system figure: a pipeline drawn the way a paper's overview figure is, on the page's own paper and ink */
+.book .tactics.sysfig { clear: both; max-width: none; background: var(--paper); }
+.tactics.sysfig > header { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 0; }
+.tactics.sysfig > header .era { margin-left: auto; padding: 2px 10px 3px; border-radius: 999px; background: #fff7e0; border: 1px solid #f1dca0; color: #7a5a00;
+  font: 800 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: .05em; font-style: normal; white-space: nowrap; }
+@media (max-width: 700px) { .tactics.sysfig > header { display: block; padding-top: 8px; padding-bottom: 9px; } .tactics.sysfig > header .era { display: table; margin: 10px 0 1px; } }
+.sys-scroll { overflow-x: auto; padding: 14px 12px 6px; }
+.sysfig svg { display: block; width: 100%; min-width: 760px; height: auto; }
+.sysfig svg text { font-family: var(--serif); fill: #1f1f1f; }
+.sysfig .head text { font: 800 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; fill: var(--teal); text-anchor: middle; }
+.sysfig .rule line { stroke: var(--teal); stroke-width: 1.5; }
+.sysfig .box { fill: #f6f4ea; stroke: #d5cfbc; stroke-width: 1.2; }
+.sysfig .page { fill: #fff; stroke: #1f1f1f; stroke-width: 1.6; }
+.sysfig .tl line { stroke: #cdc8ba; stroke-width: 3; stroke-linecap: round; }
+.sysfig .ik { fill: none; stroke: #1f1f1f; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sysfig .ik .thin { stroke-width: 1.2; } .sysfig .ik .dash { stroke-dasharray: 3 3; }
+.sysfig .lens { fill: #dbeafe; }
+.sysfig .mask { fill: rgba(59, 130, 246, .14); stroke: #3b82f6; stroke-width: 1.4; stroke-dasharray: 4 3; }
+.sysfig .mask.t { fill: rgba(14, 116, 144, .1); stroke: var(--teal); }
+.sysfig .ttl { font: 700 13px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+.sysfig .dsc { font-size: 13.5px; fill: #55524a; }
+.sysfig .cap { font: 700 13px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; text-anchor: middle; }
+.sysfig .sub { font-size: 13px; fill: #55524a; text-anchor: middle; font-style: italic; }
+.sysfig .strat { font: 800 9.5px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: .09em; text-transform: uppercase; fill: #fff; text-anchor: middle; }
+.sysfig .sbox { fill: #e8f4f7; stroke: var(--teal); stroke-width: 1.3; } .sysfig .shead { fill: var(--teal); }
+.sysfig .lst text { font-size: 13.5px; }
+.sysfig .val { font: 700 10px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #c2410c; text-anchor: middle; }
+.sysfig .live { font: 800 8px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: .06em; fill: #c2410c; text-anchor: middle; }
+.sysfig .flow path { fill: none; stroke: #1f1f1f; stroke-width: 1.4; }
+.sysfig .auto path { fill: none; stroke: #8a8576; stroke-width: 1.4; }
+.sysfig .autot { font: 800 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; fill: #55524a; text-anchor: middle; }
+.sysfig .dsc.mid { text-anchor: middle; } .sysfig .dsc.it { font-style: italic; }
+.sysfig .autot { text-anchor: start !important; }
+.sysfig .lane { fill: #e8f4f7; stroke: #b6dbe5; stroke-width: 1.2; }
+.sysfig .act text { font-size: 13.5px; text-anchor: middle; }
+.sysfig .user path { fill: none; stroke: var(--teal); stroke-width: 1.6; stroke-dasharray: 5 3; }
+.sysfig .bd circle { fill: var(--teal); stroke: var(--paper); stroke-width: 2; } .sysfig .bd text { font: 800 10.5px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #fff; text-anchor: middle; }
+.example > header { background: var(--ex-tint); color: var(--ex); border-bottom: 1px solid #ecdcb6; } .example > header span { margin-right: 8px; }
+.example > div { padding: 10px 14px 6px; font-size: 17px; }
+.example .k { font: 800 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: .08em; color: var(--ex); margin-right: 6px; }
+.tabcap { margin: 18px 0 6px; font-size: 16.5px; color: #4a473f; }
+table.book-table { width: 100%; max-width: 620px; border-collapse: collapse; font: 15px/1.35 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; margin-bottom: 14px; }
+.book-table th { text-align: left; padding: 6px 10px; background: var(--teal); color: #fff; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
+.book-table td { padding: 5px 10px; border-bottom: 1px solid #e6e0cf; font-variant-numeric: tabular-nums; }
+.book-table tr.grp td { background: #f1efe4; font-weight: 700; color: var(--paper-ink); }
+.book-table tr.tot td { font-weight: 700; }
+.book-table td:last-child, .book-table th:last-child { text-align: right; }
+.book .bars { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; max-width: 620px; grid-template-columns: minmax(0, 1fr); }
+.book .bar i { background: #ece9dd; }
+
+/* chapter summary and problems */
+.summary { clear: both; margin-top: 40px; border: 1px solid #ddd6c2; border-radius: 3px; overflow: hidden; }
+.summary > header { padding: 9px 16px; background: var(--teal); color: #fff; font: 800 15px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.summary > p { margin: 0; padding: 12px 16px; background: #f4f1e6; font-size: 18px; }
+.summary .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.summary .grid div { padding: 12px 14px 14px; border-top: 1px solid #ddd6c2; border-left: 1px solid #ddd6c2; font-size: 15.5px; line-height: 1.4; color: #4a473f; }
+.summary .grid div:first-child { border-left: 0; }
+.summary .grid b { display: block; font: 700 14.5px/1.25 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--teal); margin-bottom: 4px; }
+.summary img { display: block; width: 100%; height: auto; border-top: 1px solid #ddd6c2; background: #fff; }
+.problems ol { margin: 0; padding-left: 26px; max-width: 700px; }
+.problems li { margin-bottom: 8px; font-size: 18px; padding-left: 4px; }
+.problems li::marker { font: 700 15px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--teal); }
+.problems details { margin-top: 10px; font-size: 16px; color: #55524a; }
+.problems summary { cursor: pointer; font: 700 13px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--teal); letter-spacing: .04em; }
+.book pre { font-size: 12px; }
+.book .video-frame { margin-top: 4px; }
+
+@media (max-width: 900px) {
+  .page { margin: 0; padding: 22px 22px 34px; border-radius: 0; }
+  .page::before { display: none; }
+  .margin { float: none; width: auto; margin: 14px 0; }
+  .summary .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .summary .grid div:nth-child(3) { border-left: 0; }
+}
+@media (max-width: 600px) {
+  body.book { font-size: 18px; }
+  .book h2 { font-size: 21px; }
+  .eq { padding-left: 8px; font-size: 19px; }
+}
+.book-table tr.grp td { text-align: left; }
+.book .sim-hint::before { content: none; }
+/* the live figure, folded away under Figure 1 until asked for */
+.trylive { margin: 14px 0 4px; }
+.trylive > summary { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px 8px 14px; border: 1.5px solid var(--teal); border-radius: 999px; color: var(--teal); background: var(--paper);
+  font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; cursor: pointer; list-style: none; }
+.trylive > summary::-webkit-details-marker { display: none; }
+.trylive > summary::before { content: "▸"; font-size: 13px; transition: transform .15s; }
+.trylive[open] > summary::before { transform: rotate(90deg); }
+.trylive > summary:hover { background: var(--teal-tint); }
+.trylive[open] > summary { margin-bottom: 12px; background: var(--teal); color: #fff; }
+/* section 3: one tab per simulator; each panel holds its law, its recording and its live figure */
+.spec { margin-top: 16px; }
+.spec-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid #ddd6c2; border-radius: 4px 4px 0 0; overflow: hidden; }
+.spec-tabs button { display: block; padding: 10px 14px 11px; border: 0; border-right: 1px solid #ddd6c2; border-bottom: 3px solid transparent; background: var(--tac-tint); text-align: left; cursor: pointer; color: #55524a; }
+.spec-tabs button:last-child { border-right: 0; }
+.spec-tabs button b { display: block; font: 800 14px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: .02em; color: var(--paper-ink); }
+.spec-tabs button span { display: block; font: italic 15px var(--serif); margin-top: 1px; }
+.spec-tabs button:hover { background: #ebe8da; }
+.spec-tabs button[aria-selected="true"] { background: var(--paper); border-bottom-color: var(--teal); }
+.spec-tabs button[aria-selected="true"] b { color: var(--teal); }
+.spec-panel { border: 1px solid #ddd6c2; border-top: 0; border-radius: 0 0 4px 4px; padding: 16px 18px 18px; }
+.spec-panel .withmargin h3 { margin-top: 0; }
+.spec-panel > figure:last-child { margin-bottom: 0; }
+@media (max-width: 600px) { .spec-tabs button { padding: 8px 9px 9px; } .spec-tabs button span { font-size: 13px; } .spec-panel { padding: 12px 10px 12px; } }
+.strat-fig { margin-top: 22px; } .strat-fig img { display: block; width: 100%; height: auto; background: #fff; border-radius: 6px; }
+.book h2.sub { font-size: 0.86em; margin-top: 30px; } .book h2.sub .no { background: var(--paper); color: var(--teal); box-shadow: inset 0 0 0 1.5px var(--teal); }
+.book #s3 .strat-fig { margin-top: 14px; }
+#s3-1 > p, #s3-1 > .eq { max-width: 620px; } #s3-1 > h3 { margin-top: 26px; }
+/* a case in 3.1: its name and one line on the left, its law on the right */
+.case { display: flex; align-items: center; justify-content: space-between; gap: 18px 34px; flex-wrap: wrap; margin: 24px 0 12px; }
+.case h3 { margin: 0 0 2px; } .case p { margin: 0; max-width: 560px; }
+.case .eq { margin: 0; padding: 8px 16px; background: var(--tac-tint); border: 1px solid #ddd6c2; border-radius: 4px; gap: 22px; max-width: none; }
+/* section 4: the evaluation as on the short page, on the textbook's paper */
+.book .stats { margin-top: 4px; } .book .stat { background: var(--paper); border-radius: 4px; }
+.book .bars.two { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 44px; margin-top: 20px; }
+.book .bars.two h3 { margin: 0 0 8px; }
+@media (max-width: 760px) { .book .bars.two { grid-template-columns: 1fr; } }
+/* section 5: press as newspaper clippings pasted into the book */
+.clippings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
+.clipping { display: flex; flex-direction: column; gap: 6px; padding: 14px 18px 13px; background: #fbf8ee; border: 1px solid #ddd6c2; border-top: 3px double #1f1f1f; color: var(--paper-ink); text-decoration: none;
+  box-shadow: 0 1px 0 #fff inset, 2px 3px 0 rgba(31, 31, 31, .06); }
+.clipping:nth-child(odd) { transform: rotate(-.35deg); } .clipping:nth-child(even) { transform: rotate(.3deg); }
+.clipping:hover { text-decoration: none; background: #fff; color: var(--paper-ink); transform: none; }
+.clipping .paper { font: 800 11.5px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); padding-bottom: 6px; border-bottom: 1px solid #1f1f1f; }
+.clipping .headline { font: 600 24px/1.16 var(--serif); letter-spacing: -.005em; }
+.clipping .when { margin-top: auto; padding-top: 4px; display: flex; justify-content: space-between; font: italic 15px var(--serif); color: #6f6b5f; }
+.clipping .when b { font: 700 13px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-style: normal; color: var(--teal); }
+@media (max-width: 640px) { .clippings { grid-template-columns: 1fr; } .clipping .headline { font-size: 21px; } }
+.book .said { margin: 0; padding: 0; list-style: none; font: 14px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--muted); } .book .said li { padding: 4px 0 4px 12px; border-left: 3px solid var(--teal-accent); margin: 6px 0; }
+.book .bars.two + .bars.two { margin-top: 26px; }
+.book h2 small { font: italic 400 0.62em var(--serif); color: #8a8576; letter-spacing: 0; margin-left: -4px; align-self: flex-end; padding-bottom: 2px; }
+/* body text runs the full width of the page */
+.book .measure, .book .withmargin > p, .book .withmargin > .eq, .book .withmargin > ul, .book .withmargin > ol, #s3-1 > p, #s3-1 > .eq, .case p { max-width: none; }
+.narrowclip { max-width: 560px; margin-left: auto; margin-right: auto; }
+.clip-row.pair { margin-top: 16px; align-items: start; } .clip-row.pair .clip { margin: 0; } .clip-row.pair figcaption b { color: var(--teal); }
+@media (max-width: 700px) { .clip-row.pair { grid-template-columns: 1fr; } }
+/* phones: the running head stays on one line; the venue name is dropped (its logo is just below) */
+@media (max-width: 600px) { .runhead { flex-wrap: nowrap; align-items: center; } .runhead-right { flex-direction: column; align-items: flex-end; gap: 5px; white-space: nowrap; } .runhead .runhead-right .pill { font-size: 12px; padding: 3px 10px; white-space: nowrap; } }
+.trylive[hidden] { display: none; }
+/* the live figures need a mouse: no "Try a simple version" on phones or touch screens */
+@media (max-width: 700px), (hover: none), (pointer: coarse) { .trylive { display: none; } }

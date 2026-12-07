@@ -1,191 +1,268 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MapStory</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: #fff;
-            font-family: 'Montserrat', sans-serif;
-            padding: 40px 20px;
-        }
-        .container {
-            max-width: 900px;
-            width: 100%;
-        }
-        .header {
-            text-align: center;
-            margin-bottom: 0px;
-            padding: 40px;
-        }
-        h1 {
-            font-size: 2.2em;
-            color: #333;
-            margin-bottom: 20px;
-        }
-        .authors {
-            font-size: 1.2em;
-            color: #555;
-            margin-bottom: 10px;
-        }
-        .authors strong {
-            color: #000;
-        }
-        .venue {
-            font-size: 1.1em;
-            color: #333;
-            font-weight: 600;
-            margin-bottom: 25px;
-        }
-        .buttons {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .btn {
-            padding: 12px 30px;
-            background: #333;
-            color: white;
-            text-decoration: none;
-            font-weight: 600;
-            transition: background 0.3s ease;
-            border-radius: 4px;
-        }
-        .btn:hover {
-            background: #555;
-        }
-        .video-container {
-            width: 100%;
-            overflow: hidden;
-            background: #000;
-            aspect-ratio: 16 / 9;
-        }
-        .video-container iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-        
-        /* Mobile devices - Small phones (320px - 480px) */
-        @media (max-width: 480px) {
-            body {
-                padding: 20px 10px;
-            }
-            .container {
-                max-width: 100%;
-            }
-            .header {
-                padding: 20px 15px;
-            }
-            h1 {
-                font-size: 1.4em;
-                margin-bottom: 15px;
-            }
-            .authors {
-                font-size: 0.9em;
-                margin-bottom: 8px;
-            }
-            .venue {
-                font-size: 0.85em;
-                margin-bottom: 15px;
-            }
-            .btn {
-                padding: 10px 20px;
-                font-size: 0.9em;
-            }
-        }
-        
-        /* Mobile devices - Larger phones (481px - 767px) */
-        @media (min-width: 481px) and (max-width: 767px) {
-            body {
-                padding: 25px 15px;
-            }
-            .header {
-                padding: 25px 20px;
-            }
-            h1 {
-                font-size: 1.6em;
-            }
-            .authors {
-                font-size: 1em;
-            }
-            .venue {
-                font-size: 0.95em;
-            }
-            .btn {
-                padding: 11px 25px;
-                font-size: 0.95em;
-            }
-        }
-        
-        /* Tablets - Portrait (768px - 1023px) */
-        @media (min-width: 768px) and (max-width: 1023px) {
-            body {
-                padding: 30px 20px;
-            }
-            .header {
-                padding: 30px 25px;
-            }
-            h1 {
-                font-size: 1.9em;
-            }
-            .authors {
-                font-size: 1.05em;
-            }
-            .venue {
-                font-size: 1em;
-            }
-        }
-        
-        /* Tablets - Landscape & Small Desktops (1024px - 1279px) */
-        @media (min-width: 1024px) and (max-width: 1279px) {
-            .container {
-                max-width: 850px;
-            }
-        }
-        
-        /* Large Desktops (1280px+) */
-        @media (min-width: 1280px) {
-            .container {
-                max-width: 900px;
-            }
-            h1 {
-                font-size: 2.4em;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MapStory is an LLM-powered tool for prototyping editable map-centric animations from natural language scripts. UIST 2025.">
+  <meta name="theme-color" content="#0e7490">
+  <meta property="og:title" content="MapStory: Prototyping Editable Map Animations with LLM Agents">
+  <meta property="og:description" content="MapStory is an LLM-powered tool for prototyping editable map-centric animations from natural language scripts.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://adigunturu.github.io/MapStory/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>MapStory · Prototyping Editable Map Animations with LLM Agents</title>
+  <link rel="canonical" href="https://adigunturu.github.io/MapStory/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=b196b39e">
+  <link rel="stylesheet" href="book.css?v=31a6588b">
+  <link rel="stylesheet" href="mapstory.css?v=4475443f">
+  <link rel="preload" as="image" href="assets/v/ms_hero.poster.webp" fetchpriority="high">
 </head>
-<body>
-    <div class="container">
-        <div class="header">
-            <h1>MapStory: Prototyping Editable Map Animations with LLM Agents</h1>
-            <div class="authors">
-                <strong>Aditya Gunturu</strong>, Ben Pearman, Keiichi Ihara, Morteza Faraji, Bryan Wang, Rubaiat Habib Kazi, Ryo Suzuki
-            </div>
-            <div class="venue">UIST 2025</div>
-            <div class="buttons">
-                <a href="https://arxiv.org/abs/2505.21966" class="btn" target="_blank">📄 Paper</a>
-                <a href="https://youtu.be/Z9hdxHDVXyM" class="btn" target="_blank">📀 Video</a>
-            </div>
+<body class="book">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main class="page" id="main">
+
+    <header>
+      <div class="opener">
+        <h1>MapStory</h1>
+        <p class="sub">Prototyping Editable Map Animations with LLM Agents</p>
+      </div>
+      <p class="byline"><a href="https://adigunturu.github.io/">Aditya Gunturu</a><sup>1,4</sup>, Ben Pearman<sup>1</sup>, Keiichi Ihara<sup>2</sup>, Morteza Faraji<sup>1</sup>, Bryan Wang<sup>3</sup>, Rubaiat Habib Kazi<sup>3</sup>, Ryo Suzuki<sup>1</sup> &nbsp;·&nbsp; <sup>1</sup>University of Calgary &nbsp;<sup>2</sup>CU Boulder &nbsp;<sup>3</sup>Adobe Research &nbsp;<sup>4</sup>University of Washington</p>
+      <p class="venue"><img class="venue-logo venue-uist25" src="assets/logos/uist25.webp" alt="UIST 2025, Busan, Korea" width="1018" height="198"><img class="venue-logo venue-adobe-full" src="assets/logos/adobe_full.svg" alt="Adobe" width="92" height="24"><img class="venue-logo venue-ucalgary" src="assets/logos/ucalgary_full.webp" alt="University of Calgary" width="416" height="310"><img class="venue-logo venue-uw" style="height:24px;width:auto" src="assets/logos/uw_allen.webp" alt="University of Washington, Paul G. Allen School of Computer Science &amp; Engineering" width="2000" height="212"></p>
+      <div class="links">
+        <a class="button" href="https://doi.org/10.1145/3746059.3747664"><span aria-hidden="true">↗</span> Paper</a>
+        <a class="button" href="https://arxiv.org/abs/2505.21966"><span aria-hidden="true">↗</span> arXiv</a>
+        <a class="button primary" href="#video"><span aria-hidden="true">▷</span> Watch video</a>
+        <a class="button" href="#teaser"><span aria-hidden="true">▷</span> Teaser</a>
+      </div>
+      <figure class="clip wide herofig">
+        <video class="media" data-v="assets/v/ms_hero" data-sd="800" width="1600" height="900" muted loop playsinline preload="none" aria-label="Map animations made with MapStory, one after another: the camera flies into a 3D Colosseum, rain clouds drift toward the Rocky Mountains, a ship sails the St. Lawrence Seaway, the Dakota Territory splits into North and South, the camera circles a mountain peak, and finally the MapStory interface with its scene breakdown, properties panel and timeline."></video>
+        <figcaption>MapStory is an LLM-powered tool for prototyping <strong class="em-edit">editable</strong> map-centric animations from <strong class="em-edit">natural language scripts</strong>.</figcaption>
+      </figure>
+    </header>
+
+    <section id="s1">
+      <h2><span class="no" data-n="1">1</span>Map Animation Examples</h2>
+      <p class="measure">We showcase various map-centric animations our system can generate. All these animation scenes are completely editable at every level.</p>
+      <div class="clip-row four gallery">
+        <figure class="clip"><video class="media" data-v="assets/v/g_rockies" data-sd="640" width="1280" height="720" muted loop playsinline preload="none" aria-label="A globe over North America. The Rocky Mountains and the Midwest are highlighted and rain clouds drift in from the Pacific."></video></figure>
+        <figure class="clip"><video class="media" data-v="assets/v/g_seaway" data-sd="640" width="1280" height="720" muted loop playsinline preload="none" aria-label="On a dark map, a ship sprite sails along a route through the St. Lawrence Seaway."></video></figure>
+        <figure class="clip"><video class="media" data-v="assets/v/g_dakota" data-sd="640" width="1280" height="720" muted loop playsinline preload="none" aria-label="The camera zooms into the northern United States. Dakota Territory is highlighted and then splits into North and South Dakota."></video></figure>
+        <figure class="clip"><video class="media" data-v="assets/v/g_colosseum" data-sd="640" width="1280" height="720" muted loop playsinline preload="none" aria-label="The camera flies over 3D buildings in Rome down to the Colosseum."></video></figure>
+        <figure class="clip"><img class="media" src="assets/img/fig1e_michigan.webp" alt="Michigan highlighted in green with a white outline on a dark map, labelled Michigan." width="598" height="373" loading="lazy" decoding="async"></figure>
+        <figure class="clip"><img class="media" src="assets/img/fig1e_florida.webp" alt="Florida highlighted in pink with a population icon and the label Florida Population: 22,061,000." width="538" height="373" loading="lazy" decoding="async"></figure>
+        <figure class="clip"><video class="media" data-v="assets/v/g_medals" data-sd="640" width="1280" height="720" muted loop playsinline preload="none" aria-label="A globe zooms to North America; the United States is highlighted with its flag and medal count, then the camera moves to Europe where Germany and France show theirs."></video></figure>
+        <figure class="clip"><video class="media" data-v="assets/v/g_atlantic" data-sd="640" width="1280" height="720" muted loop playsinline preload="none" aria-label="Three sailing ships cross the Atlantic toward the Caribbean, where Cuba is highlighted."></video></figure>
+      </div>
+    </section>
+
+    <section id="s2">
+      <h2><span class="no" data-n="2">2</span>Creating Map Animations is Challenging<i style="font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif; letter-spacing: -0.01em; display: inline !important;">(even for professionals)</i></h2>
+      <p class="measure">Creating map animations is significantly challenging and time-consuming. Producing even a short animation clip requires substantial efforts and expertise with animation tools. Creators have to do extensive research to ensure factual accuracy throughout the process. As a result, even professional animators often spend days or weeks producing a single video.</p>
+      <figure class="clip wide">
+        <video class="media" data-v="assets/v/hard_harris" data-sd="640" width="1280" height="720" muted loop playsinline preload="none" aria-label="Johnny Harris in After Effects: on a map of the Middle East he picks a colour and a red highlight of Iraq appears, keyframed by hand."></video>
+        <figcaption>Manually animating specific guides and layers into a sequence one by one is frustrating and complicated as you can see here. This is a clip from “How I Make My Maps” © Johnny Harris (<a href="https://www.youtube.com/watch?v=GsojLuJpe_0">YouTube</a>), the tutorial analyzed in the paper’s formative study.</figcaption>
+      </figure>
+      <aside class="scroll-note">
+        <svg class="waypoint" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 2C10.6 2 3 9.4 3 18.6 3 31 20 50 20 50S37 31 37 18.6C37 9.4 29.4 2 20 2Z"/><circle cx="20" cy="18.5" r="6.5"/></svg>
+        <p>To better understand current practices and challenges in creating map animations, we conducted a formative study. We interviewed three professional map video animators. In our study, all experts use Adobe After Effects for video editing. Despite these capabilities, the experts noted that complex animations still demand considerable manual scripting and keyframing. As a result, they reported that creating a single map animation typically takes from a few days to weeks, with some projects extending beyond.</p>
+        <p>After writing the script, creators often go through a dedicated research phase to identify accurate routes, verify historical or geographic facts, and gather supporting data. However, this research occurs outside the animation tools, so animators must manually translate their findings into keyframes, such as plotting accurate paths or highlighting specific regions. This lack of real-time integration between research, planning, and animation leads to frequent misalignments, increased chances for errors, and slower iteration cycles.</p>
+      </aside>
+    </section>
+
+    <section id="s3">
+      <h2><span class="no" data-n="3">3</span>MapStory Breaks Down the Script into Animation Sequences</h2>
+      <p class="measure">From the initial script input, the system’s scene breakdown module generates a step-by-step breakdown of the scene into modular and editable map animation primitives.</p>
+      <div class="story3">
+        <div class="step">
+          <p class="k"><span>1</span>Script</p>
+          <blockquote class="script">“Let’s follow the journey of the ceremonial mace starting its delivery sail from London, going through the Atlantic Ocean, entering North America through the St. Lawrence Seaway, and finally reaching Toronto....” (This is raw script the user has in mind)</blockquote>
         </div>
-        <div class="video-container">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/HLLfvR9f7Tw?si=iV9Hd0s5wDzGtynT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <div class="step">
+          <p class="k"><span>2</span>Scene breakdown</p>
+          <img class="paper-panel" src="assets/img/fig5_breakdown.webp" width="498" height="640" loading="lazy" decoding="async" alt="The scene breakdown from Figure 5 of the paper: Zoom, zoom in on London as the starting point; Route, render the journey route from London, through the Atlantic, and into North America; Zoom, zoom in on Toronto, the final destination; Highlight, highlight Toronto to mark the arrival of the mace; Map_Style, apply a light, nautical-inspired style to the map; and an Orbit block added by the user, orbit around the building where the mace is housed.">
         </div>
-    </div>
+        <div class="step">
+          <p class="k"><span>3</span>Animation</p>
+          <figure class="clip"><video class="media" data-v="assets/v/w_route" data-sd="800" width="1600" height="900" muted loop playsinline preload="none" aria-label="The Route block playing: a golden mace sprite travels along a dashed route from Britain across the Atlantic to Canada on a globe, with the scene breakdown panel at the right."></video><figcaption>The animation engine parses each block sequentially and renders motion. Timing and pacing are editable.</figcaption></figure>
+        </div>
+      </div>
+      <figure class="clip wide strip">
+        <img class="media" src="assets/img/fig5_strip.webp" alt="Five frames of the generated sequence: a globe at the start, a zoom on London, the route across the Atlantic, the route reaching the Great Lakes, and a highlight marker on Toronto." width="1391" height="151" loading="lazy" decoding="async">
+        <figcaption>Each block in a scene breakdown is an "animation primitive" or an animation block. Each animation primitive has a specific animation function that it renders like zooming, highlighting, or rendering a route. In this example, the system automatically generates the following sequence: “a zoom to London”, “a route animation across the Atlantic”, “a zoom to Toronto”, and “a highlight on Toronto”. The user can move things around or add new blocks.</figcaption>
+      </figure>
+    </section>
+
+    <section id="s4">
+      <h2><span class="no" data-n="4">4</span>The User Can Interactively Retrieve Geospatial Information</h2>
+      <p class="measure">MapStory assists animators in resolving vague or ambiguous location references, retrieving precise geospatial information like historical facts, narratives, regions, or paths. That is directly integrated into the animation modules. The user can follow up with additional queries or modifications.</p>
+      <div class="duo" style="--a:482/834; --b:1300/851">
+        <figure class="clip"><img class="media" src="assets/img/fig5_researcher.webp" alt="The Researcher chat. The user asks where the ceremonial mace is housed in the province of Ontario in Toronto. The answer: in the Ontario Legislative Building at Queen's Park, with a small map pin." width="482" height="834" loading="lazy" decoding="async"><figcaption><b>Ask.</b> “Where is the ceremonial mace housed in the province of Ontario in Toronto?”</figcaption></figure>
+        <figure class="clip"><img class="media" src="assets/img/fig5_orbit.webp" alt="The animation at Queen's Park, Toronto: the Ontario Legislative Building in 3D, with the Orbit settings panel (coordinates, altitude, tilt, rotations) and the timeline." width="1300" height="851" loading="lazy" decoding="async"><figcaption><b>Locate.</b> The system identifies the Ontario Legislative Building as the destination and extracts its location for use in the animation automatically. The user can pose more complicated questions because the system leverages a reasoning model.</figcaption></figure>
+      </div>
+      <figure class="clip wide">
+        <video class="media" data-v="assets/v/r_durban" data-sd="800" width="1600" height="900" muted loop playsinline preload="none" aria-label="The Researcher chat beside a globe of southern Africa with Lesotho marked. The user asks for the nearest port to Lesotho; the answer is the Port of Durban, about 345 kilometres away, and a dashed line is drawn from Lesotho to Durban."></video>
+        <figcaption>The user can communicate with the researcher through a chat interface and ask for specific questions or modifications.</figcaption>
+      </figure>
+      <div class="duo" style="--a:415/822; --b:16/9">
+        <figure class="clip"><img class="media" src="assets/img/fig1d_researcher.webp" alt="The Researcher chat. The user asks for a highlight of Montana, Wyoming, Colorado, Kansas, Nebraska, Dakota, Minnesota, Iowa and Missouri; the researcher returns the region on a small globe." width="415" height="822" loading="lazy" decoding="async"><figcaption><b>Regions.</b> The researcher agent automatically fetches polygons to highlight these regions.</figcaption></figure>
+        <figure class="clip"><video class="media" data-v="assets/v/r_andhra" data-sd="800" width="1600" height="900" muted loop playsinline preload="none" aria-label="A light grey map pans to India. Present-day Andhra Pradesh is highlighted, then its larger boundary from before 2014."></video><figcaption><b>Historical boundaries.</b> For example, “Andhra Pradesh in 2014” is a complicated query because the state (of India) was split into two regions in 2014. However, the agent understands the context, retrieves the boundaries of the constituent regions, “Telangana, India” and “Andhra Pradesh, India,” and leverages the system's tools, such as Nominatim database query and polygon union. This enables the system to reconstruct historical geographic boundaries even when they are not directly available.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="s5" class="feature">
+      <h2><span class="no" data-n="5">5</span>The User Modifies Parameters, Adjusts Styles, and Controls Timing</h2>
+      <p class="measure">Each step corresponds to a specific primitive animation block, which can be edited, reordered, added, or removed by the user. The user can iteratively refine the prototypes and follow up with changes via direct manipulation or natural conversation.</p>
+      <figure class="clip wide">
+        <video class="media" data-v="assets/v/e_ui" data-sd="800" width="1600" height="900" muted loop playsinline preload="none" aria-label="The MapStory interface on the mace example: the scene breakdown at right, the properties panel of the mace route and the timeline at the bottom, with the route playing on the map."></video>
+        <figcaption><font color="#c2410c" face="-apple-system, Segoe UI, Helvetica, Arial, sans-serif"><span style="font-size: 11.5px; letter-spacing: 0.805px; text-transform: uppercase;"><b>Direct Manipulation Controls </b></span></font>Everything the system generates is controllable. The narrative is editable in real-time.</figcaption>
+      </figure>
+      <h3 class="edit-h">Timing</h3>
+      <figure class="clip wide">
+        <video class="media" data-v="assets/v/e_timeline" data-sd="800" width="1600" height="584" muted loop playsinline preload="none" aria-label="The timeline under a 3D view of Rome. The end of the Orbit block is dragged from 25 seconds back to about 19 seconds."></video>
+        <figcaption>Users can interactively control the timing of each animation module by specifying when it appears and how long it plays, through the timeline sequencer.</figcaption>
+      </figure>
+      <h3 class="edit-h">Styles</h3>
+      <div class="duo" style="--a:4/3; --b:16/9">
+        <figure class="clip"><video class="media" data-v="assets/v/e_props" data-sd="600" width="1200" height="900" muted loop playsinline preload="none" aria-label="The properties panel of a walking route in Rome. A checkbox is unticked and the line colour is changed several times in a colour picker; the dashed route on the map changes colour."></video><figcaption><b>Edit.</b> Each module’s visual properties, such as color, transparency, labels, and styling, can be customized.</figcaption></figure>
+        <figure class="clip"><video class="media" data-v="assets/v/e_follow" data-sd="640" width="1280" height="720" muted loop playsinline preload="none" aria-label="The walking route is drawn from the Colosseum through Rome as a dashed line while the camera follows it."></video><figcaption><b>Real-Time Playback.</b> The user can view their changes immediately in real-time.</figcaption></figure>
+      </div>
+      <ul class="canedit">
+        <li><b>Blocks</b>The user can change the order the blocks appear in, add or delete blocks.</li>
+        <li><b>Timing</b>Fine-grained control over pacing and sequencing in real time.</li>
+        <li><b>Style</b>Add images, label annotations, or change the style.</li>
+      </ul>
+    </section>
+
+    <section id="s6">
+      <h2><span class="no" data-n="6">6</span>Map Stylization</h2>
+      <p class="measure">The system can also dynamically change the map’s appearance by selecting from a variety of styles supported. We support the following styles:</p>
+      <div class="clip-row three styles">
+        <figure class="clip"><video class="media" data-v="assets/v/s_globe" data-sd="480" width="960" height="540" muted loop playsinline preload="none" aria-label="A globe in space grows as the camera approaches North America."></video><figcaption><b>Globe</b></figcaption></figure>
+        <figure class="clip"><video class="media" data-v="assets/v/s_satellite" data-sd="480" width="960" height="540" muted loop playsinline preload="none" aria-label="Satellite imagery of Spain and the Strait of Gibraltar."></video><figcaption><b>Satellite</b></figcaption></figure>
+        <figure class="clip"><video class="media" data-v="assets/v/s_3d" data-sd="480" width="960" height="540" muted loop playsinline preload="none" aria-label="3D buildings of Rome; the camera flies to the Colosseum."></video><figcaption><b>3D buildings</b></figcaption></figure>
+        <figure class="clip"><video class="media" data-v="assets/v/s_light" data-sd="480" width="960" height="540" muted loop playsinline preload="none" aria-label="A light grey map with only borders pans from Africa to India."></video><figcaption><b>Light Theme</b></figcaption></figure>
+        <figure class="clip"><video class="media" data-v="assets/v/s_outdoors" data-sd="480" width="960" height="540" muted loop playsinline preload="none" aria-label="An outdoors-style map of North America with terrain colours; Dakota Territory is labelled."></video><figcaption><b>Outdoors</b></figcaption></figure>
+        <figure class="clip"><video class="media" data-v="assets/v/s_streets" data-sd="480" width="960" height="540" muted loop playsinline preload="none" aria-label="A street map of central Rome."></video><figcaption><b>Streets</b></figcaption></figure>
+      </div>
+    </section>
+
+    <section id="s7">
+      <h2><span class="no" data-n="7">7</span>What Map Animation Primitives Do We Support?</h2>
+      <p class="measure">We identified animation primitives commonly used in map animations through an analysis of 200 publicly available map animation videos on YouTube. These modules serve as the fundamental animation primitives in our system. For each primitive block, the choice of supported animation is informed by our taxonomy analysis.</p>
+      <figure class="clip wide paperfig">
+        <img class="media" src="assets/img/fig4_techniques.webp" width="2114" height="1010" loading="lazy" decoding="async" alt="Figure 4 of the paper: a grid of stills from map animation videos, grouped under Camera Controls (zoom, translate, orbit), Highlights (area, path, point) and Animated Elements (route, spatial transition, auxiliary motion), four examples each.">
+        <figcaption>Common map augmentation and animation techniques based on content analysis of 200 map-centric videos (Figure 4 of the paper).</figcaption>
+      </figure>
+      <div class="prims">
+        <h3>Camera</h3>
+        <div class="clip-row three">
+          <figure class="clip"><video class="media" data-v="assets/v/p_zoom" data-sd="480" width="960" height="540" muted loop playsinline preload="none" aria-label="Satellite view: the camera zooms down into a mountain range."></video><figcaption><b>Zooming</b> is the most common camera motion, used to shift the level of detail by moving in and out of specific regions.</figcaption></figure>
+          <figure class="clip"><video class="media" data-v="assets/v/p_translate" data-sd="480" width="960" height="540" muted loop playsinline preload="none" aria-label="On a globe, the camera moves from North America across the Atlantic to Europe."></video><figcaption><b>Translation</b> involves shifting or panning the camera’s viewpoint across the map.</figcaption></figure>
+          <figure class="clip"><video class="media" data-v="assets/v/p_orbit" data-sd="480" width="960" height="540" muted loop playsinline preload="none" aria-label="In 3D terrain, the camera circles a mountain peak marked with a pin."></video><figcaption><b>Orbiting</b> refers to rotating the camera around a focal point or region on the map.</figcaption></figure>
+        </div>
+        <h3>Highlights</h3>
+        <div class="clip-row three">
+          <figure class="clip"><video class="media" data-v="assets/v/p_area" data-sd="480" width="960" height="540" muted loop playsinline preload="none" aria-label="A globe zooms to southern Africa and South Africa is filled in green with its name."></video><figcaption><b>Area highlights</b> are used to visually emphasize regions or zones by shading, coloring, or bounding the chosen area.</figcaption></figure>
+          <figure class="clip"><video class="media" data-v="assets/v/p_line" data-sd="480" width="960" height="540" muted loop playsinline preload="none" aria-label="A dashed red line runs across South Africa from Lesotho to the coast at Durban."></video><figcaption><b>Line highlights</b> outline or trace boundaries and routes.</figcaption></figure>
+          <figure class="clip"><video class="media" data-v="assets/v/p_point" data-sd="400" width="800" height="450" muted loop playsinline preload="none" aria-label="A map pin labelled Port of Durban drops at the end of a dashed line on the coast."></video><figcaption><b>Point highlights</b> are small markers, symbols, or icons placed at particular coordinates.</figcaption></figure>
+        </div>
+        <h3>Animated elements</h3>
+        <div class="clip-row three">
+          <figure class="clip"><video class="media" data-v="assets/v/p_route" data-sd="480" width="960" height="540" muted loop playsinline preload="none" aria-label="A golden mace sprite travels along a dashed route across the Atlantic toward Canada."></video><figcaption><b>Route motion</b> animates objects, such as ships, planes, and arrows, along paths to illustrate travel, trade routes, invasions, or other directional flows.</figcaption></figure>
+          <figure class="clip"><video class="media" data-v="assets/v/p_transition" data-sd="480" width="960" height="540" muted loop playsinline preload="none" aria-label="The Dakota Territory polygon changes into North and South Dakota, labelled Split into North and South."></video><figcaption><b>Spatial transitions</b> involve the enlargement or reduction of highlighted regions or shapes over time.</figcaption></figure>
+          <figure class="clip"><video class="media" data-v="assets/v/p_aux" data-sd="480" width="960" height="540" muted loop playsinline preload="none" aria-label="A cluster of small rain-cloud sprites drifts over the Pacific toward the west coast of North America."></video><figcaption><b>Auxiliary motion</b> includes additional, supportive movement layered onto the map for emphasis or context.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="s8">
+      <h2><span class="no" data-n="8">8</span>Dual-Agent LLM Architecture</h2>
+      <p class="measure">MapStory is powered by an agentic architecture consisting of two LLM-based agents: 1) a scene breakdown agent, which parses the script into map animation primitives, and 2) a researcher agent, which grounds the script in factual geospatial data by identifying real-world information, regions, paths, and coordinates.</p>
+      <figure class="clip wide paperfig">
+        <img class="media" src="assets/img/fig10_architecture.webp" width="2126" height="580" loading="lazy" decoding="async" alt="MapStory LLM architecture, Figure 10 of the paper. User input (an initial script, follow-up queries or changes, and direct manipulation) feeds a Scene Breakdown Agent, whose map animation modules (query reasoning, module choice, module timing) produce a module sequence with initial parameters; a Map Animation Researcher with module-specific researchers (module query reasoning, GeoJSON retrieval, parameter selection) and a web-search agent (GeoJSON actions, module actions) refines each module; the result is a timeline sequence.">
+        <figcaption>MapStory Dual-Agent LLM Architecture</figcaption>
+      </figure>
+    </section>
+
+    <section id="s9">
+      <h2><span class="no" data-n="9">9</span>User Evaluation and Expert Interviews</h2>
+      <p class="measure">We conducted a usability study with twelve participants. Text-driven prototyping lowers the cost of experimentation, lets animators iterate early and often, and reserves advanced tools for the final layer of visual details.</p>
+      <div class="stats">
+        <div class="stat"><b>200</b><span>map animation videos analysed</span></div>
+        <div class="stat"><b>83.7</b><span>usability score (SUS), 12 participants</span></div>
+        <div class="stat"><b>79.8%</b><span>of 114 generated blocks rated accurate</span></div>
+        <div class="stat"><b>5</b><span>professional map animators interviewed</span></div>
+      </div>
+      <div class="bars two" data-reveal>
+        <div><h3>Accuracy of generated blocks</h3>
+          <div class="bar"><span>Monarch butterflies (guided)</span><i style="--v:89.47"></i><em>89.5%</em></div>
+          <div class="bar"><span>Own story (open-ended)</span><i style="--v:75"></i><em>75%</em></div>
+          <div class="bar total"><span>All blocks</span><i style="--v:79.82"></i><em>79.8%</em></div>
+        </div>
+        <div><h3>Perceived usefulness of each work phase, 1 to 7</h3>
+          <div class="bar"><span>Scripting</span><i style="--v:82.1"></i><em>5.75</em></div>
+          <div class="bar"><span>Research</span><i style="--v:76.1"></i><em>5.33</em></div>
+          <div class="bar"><span>Creation</span><i style="--v:83.3"></i><em>5.83</em></div>
+        </div>
+        <div><h3>What participants said</h3>
+          <ul class="said">
+            <li>“Everything is like drawing a picture without a draft. But once you have the draft, everything seemed pretty clear”&nbsp;—&nbsp;P9</li>
+            <li>“A prototyping tool for different shots would be really interesting, and very quick to do actually.”&nbsp;—&nbsp;P6</li>
+            <li>8 out of 12 participants proposed using the tool to plan and share travel itineraries in a visually engaging way.</li>
+          </ul>
+        </div>
+        <div><h3>What experts said</h3>
+          <ul class="said">
+            <li>“The auto-generated ‘scene breakdown’ feels like way-points in your story that you can tweak in plain language.”&nbsp;—&nbsp;E1</li>
+            <li>Being able to chat-edit a mock-up “could save me like 40% of the time”&nbsp;—&nbsp;E3</li>
+            <li>“It can’t replace After Effects. Your product’s job is mapping, idea tool for a client demo.”&nbsp;—&nbsp;E2</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="teaser">
+      <h2><span class="no" data-n="T">T</span>Teaser</h2>
+      <div class="video-frame"><button class="yt-facade" type="button" data-yt="HLLfvR9f7Tw" aria-label="Play the MapStory teaser"><img src="https://i.ytimg.com/vi_webp/HLLfvR9f7Tw/maxresdefault.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button></div>
+    </section>
+
+    <section id="video">
+      <h2><span class="no" data-n="V">V</span>Video</h2>
+      <div class="video-frame"><button class="yt-facade" type="button" data-yt="Z9hdxHDVXyM" aria-label="Play the MapStory video"><img src="https://i.ytimg.com/vi_webp/Z9hdxHDVXyM/maxresdefault.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button></div>
+      <p class="credit">Also on YouTube: <a href="https://youtu.be/Z9hdxHDVXyM">the video</a> and <a href="https://youtu.be/HLLfvR9f7Tw">the teaser</a>.</p>
+    </section>
+
+
+    <section id="reference">
+      <h2><span class="no" data-n="C">C</span>Citation</h2>
+      <pre><button class="copy" type="button">Copy</button><code>@inproceedings{gunturu2025mapstory,
+  title     = {MapStory: Prototyping Editable Map Animations with LLM Agents},
+  author    = {Gunturu, Aditya and Pearman, Ben and Ihara, Keiichi and
+               Faraji, Morteza and Wang, Bryan and Kazi, Rubaiat Habib and
+               Suzuki, Ryo},
+  booktitle = {Proceedings of the 38th Annual ACM Symposium on User
+               Interface Software and Technology},
+  series    = {UIST '25},
+  year      = {2025},
+  publisher = {Association for Computing Machinery},
+  address   = {New York, NY, USA},
+  doi       = {10.1145/3746059.3747664}
+}</code></pre>
+      <p class="credit links-row"><a href="https://doi.org/10.1145/3746059.3747664">ACM Digital Library ↗</a><a href="https://arxiv.org/abs/2505.21966">arXiv ↗</a><a href="https://arxiv.org/pdf/2505.21966">PDF ↗</a></p>
+    </section>
+
+    <section id="credits">
+      <h2><span class="no" data-n="©">©</span>Credits</h2>
+      <p class="credit">The stills in Figure 4 come from map animation videos published by individual creators on YouTube; we credit each creator in the paper’s list of image sources.</p>
+      <p class="credit">All clips are from the MapStory video and teaser; stills marked as such are from the paper’s figures. Maps rendered with <a href="https://www.mapbox.com/about/maps/">Mapbox</a>, © Mapbox © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors; satellite imagery © Mapbox and its providers. Geographic data retrieved through <a href="https://nominatim.openstreetmap.org/">Nominatim</a>.</p>
+    </section>
+
+    <div class="folio"><span>MapStory</span><span>UIST 2025</span></div>
+  </main>
+  <script type="module" src="assets/site.js?v=7f794fc6"></script>
+  <script src="assets/route.js?v=fdf21683" defer></script>
 </body>
 </html>
