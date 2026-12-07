@@ -230,3 +230,5 @@ table.book-table { width: 100%; max-width: 620px; border-collapse: collapse; fon
 /* behind the page: a physics textbook endpaper, graph paper with faint sketches and formulas */
 body.book { background: #e9e5da; }
 .book .venue-logo.venue-uw { height: 26px; } @media (max-width: 600px) { .book .venue-logo.venue-uw { height: 20px; } }
+.book .venue-logo.venue-uist { height: 68px; } @media (max-width: 600px) { .book .venue-logo.venue-uist { height: 56px; } }
+.book .venue-logo.venue-adobe-full { height: 30px; } @media (max-width: 600px) { .book .venue-logo.venue-adobe-full { height: 25px; } }
