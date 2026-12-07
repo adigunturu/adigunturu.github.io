@@ -388,3 +388,11 @@ main { counter-reset: fig; }
   .vwrap > .vq button { height: 26px; line-height: 26px; padding: 0 9px; font-size: 11px; color: #6f6b5f; border: 1px solid transparent; }
   .vwrap > .vq button[aria-checked="true"] { color: var(--teal); background: rgba(15, 118, 110, .1); border-color: rgba(15, 118, 110, .28); }
 }
+/* phones: tapping a clip counts as hover/focus; keep the strip under it the page's colour in every state */
+@media (max-width: 600px) {
+  .vwrap:hover > .vq, .vwrap:focus-within > .vq, .vwrap > .vq:focus-within, .vwrap > .vq:hover { background: transparent; }
+  .vwrap:hover > .vbtn, .vwrap > .vbtn:hover, .vwrap > .vbtn:focus, .vwrap > .vbtn:focus-visible, .vwrap > .vbtn:active { background: transparent; color: var(--teal); }
+  .vwrap > .vq button:hover, .vwrap > .vq button:focus, .vwrap > .vq button:active { background: transparent; color: #6f6b5f; }
+  .vwrap > .vq button[aria-checked="true"]:hover, .vwrap > .vq button[aria-checked="true"]:focus, .vwrap > .vq button[aria-checked="true"]:active { background: rgba(15, 118, 110, .1); color: var(--teal); }
+  .vwrap > .vbtn, .vwrap > .vq button { -webkit-tap-highlight-color: transparent; outline: none; }
+}
