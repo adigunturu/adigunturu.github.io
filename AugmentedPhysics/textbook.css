@@ -277,3 +277,17 @@ body.book { background: #e9e5da; }
 
 /* phones: no "Chapter 1" label in the running head */
 @media (max-width: 700px) { .runhead .ch { display: none; } }
+
+/* system overview: a stacked version for phones, where the wide one would scroll sideways */
+.sysfig svg.sys-phone { display: none; }
+@media (max-width: 700px) {
+  .sysfig svg.sys-wide { display: none; }
+  .sysfig svg.sys-phone { display: block; min-width: 0; width: 100%; max-width: 360px; margin: 0 auto; }
+  .sys-scroll { overflow: visible; }
+}
+.sysfig .sys-phone .hd { font: 800 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; fill: var(--teal); text-anchor: middle; }
+.sysfig .sys-phone .rl { stroke: var(--teal); stroke-width: 1.5; }
+.sysfig .sys-phone .dn { fill: none; stroke: #1f1f1f; stroke-width: 1.4; }
+.sysfig .sys-phone .up { fill: none; stroke: #0f766e; stroke-width: 1.4; }
+.sysfig .sys-phone .auto { fill: none; stroke: #8a8576; stroke-width: 1.4; }
+.sysfig .sys-phone .autot { text-anchor: middle; }

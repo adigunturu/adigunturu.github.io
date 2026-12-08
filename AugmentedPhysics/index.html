@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=b82b43cf">
-  <link rel="stylesheet" href="textbook.css?v=aaf94c5f">
+  <link rel="stylesheet" href="textbook.css?v=64c23a7e">
   <link rel="modulepreload" href="sims/core.js">
 </head>
 <body class="book">
@@ -25,7 +25,7 @@
     <p class="toc-head">Table of contents</p>
     <ol>
       <li><a href="#s1"><span class="n">1</span>Physics textbook diagrams are static</a></li>
-      <li><a href="#s2"><span class="n">2</span>From a figure to a simulation</a></li>
+      <li><a href="#s2"><span class="n">2</span>How does it work?</a></li>
       <li class="sub"><a href="#s2-1"><span class="n">2.1</span>Custom simulators</a></li>
       <li><a href="#s3"><span class="n">3</span>Augmentation strategies</a></li>
       <li class="sub"><a href="#s3-1"><span class="n">3.1</span>Augmented experiments</a></li>
@@ -84,14 +84,14 @@
     </section>
 
     <section id="s2">
-      <h2><span class="no">2</span>From a figure to a simulation</h2>
+      <h2><span class="no">2</span>How does it work?</h2>
       <div class="withmargin">
         <p>The pipeline is semi automatic. The system analyzes the page and builds the simulation; the teacher chooses the augmentation strategy, and can modify which parts of the diagram to simulate and how.</p>
       </div>
       <div class="tactics sysfig">
         <header><span>System overview</span>From a printed page to a live figure in real time<em class="era">Before coding agents!</em></header>
         <div class="sys-scroll">
-          <svg viewBox="0 0 960 406" role="img" aria-label="System overview. A textbook page goes in. Automatically, a segmentation model extracts its objects and converts them to polygons, a multimodal model detects circuit symbols, and GPT analyzes the text; one of four simulators then runs the result, which is drawn back over the page as an augmented diagram. The teacher chooses the augmentation strategy, and can modify which parts of the diagram to simulate and how.">
+          <svg class="sys-wide" viewBox="0 0 960 406" role="img" aria-label="System overview. A textbook page goes in. Automatically, a segmentation model extracts its objects and converts them to polygons, a multimodal model detects circuit symbols, and GPT analyzes the text; one of four simulators then runs the result, which is drawn back over the page as an augmented diagram. The teacher chooses the augmentation strategy, and can modify which parts of the diagram to simulate and how.">
             <defs>
               <marker id="sy-a" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0.6 0.9 L7 4 L0.6 7.1 Z" fill="#1f1f1f"/></marker>
               <marker id="sy-t" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0.6 0.9 L7 4 L0.6 7.1 Z" fill="#0f766e"/></marker>
@@ -167,6 +167,79 @@
             <g class="user"><path d="M852 334 V302" marker-end="url(#sy-t)"/></g>
             <g class="user"><path d="M762 352 H340 V302" marker-end="url(#sy-t)"/><path d="M620 352 V302" marker-end="url(#sy-t)"/></g>
             <text class="dsc it mid" x="482" y="369">can modify which parts of the diagram to simulate, and how</text>
+          </svg>
+          <svg class="sys-phone" viewBox="0 0 340 1400" aria-hidden="true">
+            <defs>
+              <marker id="sy-am" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0.6 0.9 L7 4 L0.6 7.1 Z" fill="#1f1f1f"/></marker>
+              <marker id="sy-tm" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0.6 0.9 L7 4 L0.6 7.1 Z" fill="#0f766e"/></marker>
+            </defs>
+            <text class="hd" x="170" y="20">Input</text><line class="rl" x1="95.0" y1="30" x2="245.0" y2="30"/>
+            <g transform="translate(75 0)"><!-- input: a textbook page with a lens figure -->
+            <rect class="page" x="40" y="62" width="110" height="150" rx="2"/>
+            <g class="tl"><line x1="52" y1="78" x2="124" y2="78"/><line x1="52" y1="87" x2="138" y2="87"/><line x1="52" y1="96" x2="110" y2="96"/><line x1="52" y1="184" x2="138" y2="184"/><line x1="52" y1="193" x2="126" y2="193"/></g>
+            <g class="ik"><line x1="54" y1="140" x2="136" y2="140"/><ellipse cx="95" cy="140" rx="5" ry="22" class="lens"/><path d="M68 140 V122" marker-end="url(#sy-am)"/><path d="M68 122 H95 L128 152 M68 122 L128 156" class="thin"/></g>
+            <text class="cap" x="95" y="232">Textbook page</text><text class="sub" x="95" y="248">a PDF, or a photo of the book</text>
+
+            </g>
+            <path class="dn" d="M170 262 V292" marker-end="url(#sy-am)"/>
+            <text class="hd" x="170" y="314">Diagram understanding</text><line class="rl" x1="25.0" y1="324" x2="315.0" y2="324"/>
+            <g transform="translate(-170 294)"><g transform="translate(-10 0)">
+            <rect class="box" x="205" y="46" width="290" height="76" rx="5"/>
+            <g class="ik"><path d="M236 98 L240 70 L268 66 L276 84 L262 102 Z" fill="#f6ebe5"/><rect x="230" y="60" width="52" height="48" rx="3" class="mask"/><path d="M288 84 H300" marker-end="url(#sy-am)" class="thin"/></g>
+            <g><path d="M308 100 L311 72 L334 68 L341 84 L329 102 Z" fill="none" stroke="#0f766e" stroke-width="1.6"/><g fill="#0f766e"><circle cx="308" cy="100" r="2.4"/><circle cx="311" cy="72" r="2.4"/><circle cx="334" cy="68" r="2.4"/><circle cx="341" cy="84" r="2.4"/><circle cx="329" cy="102" r="2.4"/></g></g>
+            <text class="ttl" x="350" y="66">Objects</text><text class="dsc" x="350" y="83">A segmentation model</text><text class="dsc" x="350" y="98">extracts diagram objects,</text><text class="dsc" x="350" y="113">turns them into polygons</text>
+
+            <rect class="box" x="205" y="134" width="290" height="76" rx="5"/>
+            <g class="ik"><path d="M232 172 H246 l4 -8 l7 16 l7 -16 l7 16 l7 -16 l4 8 H300"/><path d="M314 160 V184 M322 166 V178" /><path d="M300 172 H314 M322 172 H338"/><rect x="242" y="156" width="50" height="32" rx="3" class="mask t"/><rect x="306" y="154" width="24" height="36" rx="3" class="mask t"/></g>
+            <text class="ttl" x="350" y="154">Symbols</text><text class="dsc" x="350" y="171">A multimodal model</text><text class="dsc" x="350" y="186">detects circuit symbols</text><text class="dsc" x="350" y="201">and their connections</text>
+
+            <rect class="box" x="205" y="222" width="290" height="76" rx="5"/>
+            <g class="tl"><line x1="232" y1="244" x2="336" y2="244"/><line x1="232" y1="258" x2="262" y2="258"/><line x1="306" y1="258" x2="336" y2="258"/><line x1="232" y1="272" x2="316" y2="272"/></g>
+            <rect x="266" y="250" width="36" height="16" rx="3" fill="#fff1e6" stroke="#c2410c" stroke-width="1.2"/><text x="284" y="262" class="val">20 cm</text>
+            <text class="ttl" x="350" y="242">Text</text><text class="dsc" x="350" y="259">GPT analyzes the page,</text><text class="dsc" x="350" y="274">recommends a type and</text><text class="dsc" x="350" y="289">extracts the values</text>
+            </g>
+
+            </g>
+            <path class="dn" d="M170 602 V632" marker-end="url(#sy-am)"/>
+            <text class="hd" x="170" y="654">Custom simulators</text><line class="rl" x1="70.0" y1="664" x2="270.0" y2="664"/>
+            <g transform="translate(-450 634)"><!-- simulate: four simulators -->
+            <rect class="box" x="520" y="46" width="200" height="54" rx="5"/>
+            <g class="ik"><line x1="534" y1="58" x2="562" y2="58"/><line x1="548" y1="58" x2="560" y2="84" class="thin"/><circle cx="561" cy="86" r="5" fill="#1f1f1f"/><path d="M548 58 V88" class="thin dash"/></g>
+            <text class="ttl" x="580" y="68">Kinematics</text><text class="dsc" x="580" y="85">rigid-body simulator</text>
+            <rect class="box" x="520" y="112" width="200" height="54" rx="5"/>
+            <g class="ik"><ellipse cx="548" cy="139" rx="4" ry="17" class="lens"/><path d="M530 129 H548 L568 147 M530 149 H548 L568 131" class="thin"/></g>
+            <text class="ttl" x="580" y="134">Optics</text><text class="dsc" x="580" y="151">ray-optics simulator</text>
+            <rect class="box" x="520" y="178" width="200" height="54" rx="5"/>
+            <g class="ik"><path d="M534 192 H540 l2 -4 l4 8 l4 -8 l4 8 l2 -4 H564 V220 H553 M545 220 H534 V192" class="thin"/><path d="M553 214 V226 M545 217 V223"/></g>
+            <text class="ttl" x="580" y="200">Circuits</text><text class="dsc" x="580" y="217">circuit-solver simulator</text>
+            <rect class="box" x="520" y="244" width="200" height="54" rx="5"/>
+            <g class="ik"><ellipse cx="549" cy="271" rx="17" ry="11" class="thin dash"/><circle cx="549" cy="271" r="3.4" fill="#e0a800" stroke="none"/><circle cx="564" cy="266" r="3.6" fill="#1f1f1f"/></g>
+            <text class="ttl" x="580" y="266">Animation</text><text class="dsc" x="580" y="283">motion-path simulator</text>
+
+            </g>
+            <path class="dn" d="M170 942 V972" marker-end="url(#sy-am)"/>
+            <text class="hd" x="170" y="994">Output</text><line class="rl" x1="80.0" y1="1004" x2="260.0" y2="1004"/>
+            <g transform="translate(-682 974)"><!-- output: the same page, live -->
+            <rect class="page" x="792" y="46" width="120" height="122" rx="2"/>
+            <g class="tl"><line x1="804" y1="62" x2="876" y2="62"/><line x1="804" y1="71" x2="898" y2="71"/><line x1="804" y1="152" x2="898" y2="152"/><line x1="804" y1="160" x2="880" y2="160"/></g>
+            <g class="ik"><line x1="806" y1="122" x2="898" y2="122"/><ellipse cx="852" cy="122" rx="5" ry="24" class="lens"/></g>
+            <g fill="none" stroke="#0f766e" stroke-width="1.8" stroke-linejoin="round"><path d="M818 100 H852 L892 140"/><path d="M818 100 L892 146"/><path d="M818 122 V100" marker-end="url(#sy-tm)"/><path d="M889 122 V143" marker-end="url(#sy-tm)"/></g>
+            <circle cx="818" cy="100" r="7" fill="rgba(20,184,166,.25)" stroke="#0f766e" stroke-width="1.2"/>
+            <rect x="872" y="50" width="36" height="14" rx="7" fill="#fff1e6"/><text x="890" y="60.4" class="live">LIVE</text>
+            <text class="cap" x="852" y="187">Augmented diagram</text>
+            <rect class="sbox" x="762" y="197" width="180" height="101" rx="5"/><path class="shead" d="M762 216 V202 a5 5 0 0 1 5 -5 H937 a5 5 0 0 1 5 5 V216 Z"/><text class="strat" x="852" y="210.5">Augmentation strategies</text>
+            <g class="lst"><text x="788" y="235">Augmented experiments</text><text x="788" y="252">Animated diagrams</text><text x="788" y="269">Bi-directional binding</text><text x="788" y="286">Parameter visualization</text></g>
+            <g fill="#0f766e"><circle cx="777" cy="231" r="2.6"/><circle cx="777" cy="248" r="2.6"/><circle cx="777" cy="265" r="2.6"/><circle cx="777" cy="282" r="2.6"/></g>
+
+            </g>
+            <g transform="translate(-682 964)"><rect class="lane" x="762" y="336" width="180" height="66" rx="6"/>
+            <g class="ik"><circle cx="786" cy="365" r="6.5" fill="#fdfcf8"/><path d="M773 389 C773 374 799 374 799 389" fill="#fdfcf8"/></g>
+            <text class="ttl" x="810" y="364">The teacher</text><text class="dsc" x="810" y="381">chooses the strategy</text>
+            </g>
+            <path class="up" d="M170 1298 V1278" marker-end="url(#sy-tm)"/>
+            <text class="dsc it mid" x="170" y="1390">and can modify which parts to simulate, and how</text>
+            <path class="auto" d="M18 36 H12 V932 H18"/>
+            <text class="autot" transform="translate(7 484) rotate(-90)">Automatic</text>
           </svg>
         </div>
       </div>
